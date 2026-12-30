@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灯守 HIMORI</title>
+<meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<div class="hero"><div><div><h1>灯守<small>HIMORI</small></h1><p>金沢の意匠をまとった、提灯の移動ロボットです。TurtleBot3 Burger の中身を、3D プリントの重箱と紙の提灯で包みます。部品のデータとロボットモデルを、誰でも使える形で公開しています。</p><a class="btn" href="parts.html">部品を見る</a><a class="btn sub" href="robot.html">ロボットを回して見る</a></div><img src="images/lit.jpg" alt="灯りをつけた灯守 HIMORI の完成イメージ" width="1080" height="1350"></div></div>
+<main>
+<div class="note"><p><strong>試作中です。</strong>部品を順番に印刷して確かめている途中で、全体を組み立てた実機はまだありません。このサイトのロボットの絵は完成イメージです。</p></div>
+<dl class="facts"><div><dt>大きさ</dt><dd>192 × 185 × 426 mm</dd></div><div><dt>質量(見積り)</dt><dd>約 1.45 kg</dd></div><div><dt>印刷する部品</dt><dd>30 種類 47 個</dd></div><div><dt>造形範囲</dt><dd>180 mm 角に入る</dd></div></dl>
+<h2>金沢から借りた形</h2>
+<div class="two"><img src="images/front.jpg" alt="正面から見た完成イメージ" width="1080" height="1350" loading="lazy"><div>
+<h3>目は梅鉢</h3><p>カメラが花の芯になり、金の花弁 5 枚が囲みます。</p><h3>頭は雪吊り</h3><p>兼六園の冬の縄をかたどり、その上に LiDAR が載ります。</p><h3>箱は重箱</h3><p>面の板は差し替え式です。茶屋街の格子の木虫籠、七宝、亀甲、花の 4 種類があり、穴は空気の通り道にもなります。</p><h3>背中は車箪笥</h3><p>引き出しに電池が入ります。</p></div></div>
+<h2>つくりの考え方</h2>
+<p>印刷した部品どうしは、ねじを使わず「パチッ」とはまります。重箱は 138 mm 角、高さ 42 mm の段を重ねる共通の規格で、90 度ずつ回しても合います。1 つの部品は 1 色なので、多色印刷はいりません。</p>
+<figure><img src="images/exploded.jpg" alt="部品を上下に離した分解図" width="1100" height="1900" loading="lazy" style="width:min(460px,100%);margin:auto"><figcaption style="text-align:center">分解図。青い部品は TurtleBot3 などの市販品です。</figcaption></figure>
+<h2>作る順番</h2>
+<ol class="steps"><li><a href="print.html#fit">はめ合いの試し</a>を印刷して、プリンターとの相性を確かめる</li><li><a href="parts.html">部品</a>を黒と金で印刷する</li><li><a href="assembly.html#bom">市販の部品</a>をそろえる</li><li><a href="assembly.html">組み立てる</a></li><li><a href="ros2.html">ROS 2</a> で動かす。先にシミュレーションだけ試すこともできる</li></ol>
+</main>
+<footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>
+</body></html>

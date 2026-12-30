@@ -1,0 +1,8 @@
+akari:
+  ros__parameters:
+    num_leds: 20            # 支柱の下 10 + 上 10 (60 個/m を 2 周ずつ)。巻いたあと実際の数に直す
+    spi_device: "/dev/spidev0.0"   # GPIO10 (19 番ピン) から出る
+    brightness: 0.6         # 0-1
+    max_current: 0.8        # A。5V はラズパイと共用なので, これを超えないよう全体を暗くする
+    ma_per_channel: 20.0    # 1 色を最大にしたときの電流 (見積り)
+    low_voltage: 11.0       # 電池がこれを下回ると赤くゆっくり点滅 (0 で無効)

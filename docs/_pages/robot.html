@@ -1,0 +1,22 @@
+<h1>ロボットモデル</h1><p class="lead">ROS 2 で使う URDF を、そのまま画面に読み込んでいます。ドラッグで回せます。</p>
+<div class="view" id="v"><p class="msg">ロボットを読み込み中(約 7 MB)</p></div>
+<div class="ctl"><button id="a" aria-pressed="false">灯りをつける</button><button id="p" aria-pressed="false">提灯の中を見る</button><button id="w" aria-pressed="false">車輪を回す</button></div>
+<h2>ファイル</h2><div class="scroll"><table><thead><tr><th>ファイル</th><th>役目</th></tr></thead><tbody>
+<tr><td><a href="{{REPO}}/blob/main/ros2/himori_description/urdf/himori.urdf.xacro">himori.urdf.xacro</a></td><td>本体。これを読み込めば残りも入る</td></tr><tr><td><a href="{{REPO}}/blob/main/ros2/himori_description/urdf/common.xacro">common.xacro</a></td><td>寸法、質量、色、共通のマクロ</td></tr><tr><td><a href="{{REPO}}/blob/main/ros2/himori_description/urdf/himori.gazebo.xacro">himori.gazebo.xacro</a></td><td>Gazebo 用のセンサと駆動。<code>sim:=true</code> のときだけ入る</td></tr><tr><td><a href="../ros2/himori_description/urdf/himori.urdf" download>himori.urdf</a></td><td>xacro を使わない道具向けに書き出したもの</td></tr></tbody></table></div>
+<h2>関節とセンサの位置</h2><div class="scroll"><table><thead><tr><th>リンク</th><th>base_footprint から (m)</th><th>役目</th></tr></thead><tbody>
+<tr><td>base_link</td><td>0, 0, 0.010</td><td>重箱。車軸の中心の真下</td></tr><tr><td>wheel_left_link / wheel_right_link</td><td>0, ±0.080, 0.033</td><td>半径 33 mm、輪距 160 mm</td></tr><tr><td>base_scan</td><td>−0.032, 0, 0.419</td><td>LDS-03 の走査面</td></tr><tr><td>camera_optical_frame</td><td>0.0635, 0, 0.259</td><td>カメラ。z が前</td></tr><tr><td>imu_link</td><td>−0.032, 0, 0.072</td><td>OpenCR の IMU</td></tr></tbody></table></div>
+<p>車輪とキャスターの位置は TurtleBot3 Burger に合わせてあるので、OpenCR は純正のファームウェアを使えます。質量と重心は CAD からの見積りです。</p>
+<p>車輪、基板、電池の形は、市販品の外形寸法に合わせて描いた簡単なものです。メーカーの CAD データは含みません。</p>
+<h2>xacro から書き出す</h2><pre><code>xacro ros2/himori_description/urdf/himori.urdf.xacro &gt; himori.urdf
+xacro ros2/himori_description/urdf/himori.urdf.xacro sim:=true &gt; himori_sim.urdf</code></pre>
+<p>先に <code>colcon build</code> と <code>source install/setup.bash</code> を済ませてください。</p>
+<script type="module">
+import {stage,urdf,T} from './assets/viewer.js';
+const v=document.getElementById('v'),b=i=>document.getElementById(i);
+try{const s=stage(v),r=await urdf('../ros2/himori_description/urdf/himori.urdf','../ros2/himori_description/meshes/');v.querySelector('.msg').remove();s.scene.add(r.root);s.fit(r.root);
+const lamp=new T.PointLight('#ffb765',0,1.6,1.6);r.links.chochin_link.add(lamp);let spin=false;s.tick.push(dt=>{if(spin)r.wheels.forEach((w,i)=>w.rotation.z+=dt*3)});
+const on=(i,f)=>b(i).onclick=()=>{const x=b(i).getAttribute('aria-pressed')!=='true';b(i).setAttribute('aria-pressed',x);f(x)};
+on('a',x=>{lamp.intensity=x?.5:0;r.mats.washi.emissive.set(x?'#d98a3a':'#000');r.mats.akari.emissive.set(x?'#ffb765':'#000');s.hemi.intensity=x?.5:2.4;s.sun.intensity=x?.35:2.8;s.back.intensity=x?.3:1.6});
+on('p',x=>{r.mats.washi.transparent=x;r.mats.washi.opacity=x?.18:1;r.mats.washi.depthWrite=!x;r.mats.washi.needsUpdate=true});on('w',x=>spin=x)}
+catch(e){v.innerHTML='<p class="msg">立体を表示できませんでした</p>';console.error(e)}
+</script>

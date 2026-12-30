@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- 寸法・質量・色と、共通のマクロ -->
+  <xacro:property name="M" value="package://himori_description/meshes"/>
+  <!-- 実機で合わせる値 -->
+  <xacro:property name="scan_z" value="0.4089"/>   <!-- LDS-03 の走査面 (COIN-D4A 外形図: 底から 26.9 mm) -->
+  <xacro:property name="scan_yaw" value="0.0"/>    <!-- 前の壁が /scan の 0 rad に出ないときに直す -->
+  <xacro:property name="cam_x" value="0.0635"/>
+  <xacro:property name="cam_z" value="0.2486"/>
+
+  <!-- 質量と重心は CAD からの見積り (実物では未計測) -->
+  <xacro:property name="BASE_M" value="1.0863"/><xacro:property name="BASE_X" value="-0.0324"/><xacro:property name="BASE_Z" value="0.0637"/>
+  <xacro:property name="HEAD_M" value="0.2511"/><xacro:property name="HEAD_X" value="-0.0209"/><xacro:property name="HEAD_Z" value="0.2808"/>
+
+  <material name="urushi"><color rgba="0.07 0.07 0.08 1"/></material><material name="gold"><color rgba="0.85 0.64 0.22 1"/></material>
+  <material name="akari"><color rgba="1 0.8 0.5 1"/></material><material name="washi"><color rgba="0.97 0.94 0.86 1"/></material>
+  <material name="parts"><color rgba="0.18 0.19 0.21 1"/></material><material name="rubber"><color rgba="0.05 0.05 0.05 1"/></material>
+
+  <xacro:macro name="vis" params="mesh mat xyz:='0 0 0' rpy:='0 0 0'">
+    <visual><origin xyz="${xyz}" rpy="${rpy}"/><geometry><mesh filename="${M}/${mesh}.stl"/></geometry><material name="${mat}"/></visual>
+  </xacro:macro>
+  <xacro:macro name="box_inertia" params="m x y z xyz:='0 0 0'">
+    <inertial><origin xyz="${xyz}"/><mass value="${m}"/><inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/></inertial>
+  </xacro:macro>
+</robot>

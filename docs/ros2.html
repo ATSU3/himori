@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROS 2 | 灯守 HIMORI</title>
+<meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="robot.html">ロボットモデル</a><a href="ros2.html" aria-current=page>ROS 2</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<main>
+<h1>ROS 2 で動かす</h1><p class="lead">ROS 2 Jazzy(Ubuntu 24.04)用です。ロボットがなくても、Gazebo の中で走らせられます。</p>
+<h2>準備</h2><pre><code>mkdir -p ~/himori_ws/src &amp;&amp; cd ~/himori_ws/src
+git clone https://github.com/ATSU3/himori.git
+cd ~/himori_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash</code></pre>
+<h2>モデルを見る</h2><pre><code>sudo apt install ros-jazzy-xacro ros-jazzy-joint-state-publisher ros-jazzy-rviz2
+ros2 launch himori_description display.launch.py</code></pre>
+<h2>シミュレーション</h2><pre><code>sudo apt install ros-jazzy-ros-gz ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox
+ros2 launch himori_bringup gazebo.launch.py</code></pre><p>4 m 四方の座敷に灯守が現れます。別の端末で次を動かすと、地図を作りながら目的地へ走ります。</p><pre><code>ros2 launch himori_bringup nav2.launch.py slam:=True use_sim_time:=true</code></pre>
+<h2>実機(Raspberry Pi)</h2>
+<div class="note"><p>組み立てた実機での確認はまだです。最初は車輪を浮かせて試してください。</p></div>
+<pre><code>sudo apt install ros-jazzy-turtlebot3-bringup ros-jazzy-turtlebot3-node ros-jazzy-coin-d4-driver ros-jazzy-camera-ros ros-jazzy-xacro python3-spidev
+ros2 launch himori_bringup robot.launch.py</code></pre>
+<ul><li>カメラと灯りを使うには、<code>/boot/firmware/config.txt</code> に <code>camera_auto_detect=0</code>、<code>dtoverlay=imx219</code>、<code>dtparam=spi=on</code> を入れて再起動します。</li><li>LDS-03 は <code>/dev/tb3_lidar</code> で開きます。TurtleBot3 の公式手順にある udev ルールが必要です。</li><li>つないでいない機器は、<code>use_camera:=false</code> や <code>use_light:=false</code> で切れます。</li></ul>
+<div class="scroll"><table><thead><tr><th>トピック</th><th>中身</th></tr></thead><tbody><tr><td>/cmd_vel</td><td>動きの指示(TwistStamped)</td></tr><tr><td>/scan</td><td>LiDAR</td></tr><tr><td>/odom、/imu、/joint_states</td><td>車輪と姿勢</td></tr><tr><td>/camera/image_raw</td><td>カメラ</td></tr><tr><td>/akari/mode、/akari/color</td><td>灯りの指示</td></tr></tbody></table></div>
+<h2>灯り</h2><p>起動すると、ろうそくのように揺らいで点きます。電池が 11.0 V を下回ると、赤くゆっくり点滅します。</p><pre><code>ros2 topic pub --once /akari/mode std_msgs/msg/String "{data: call}"</code></pre>
+<p>モードは <code>off</code>(消す)、<code>steady</code>(一定)、<code>candle</code>(ろうそく)、<code>call</code>(呼ばれた返事)の 4 つです。</p>
+<h2>検査</h2><pre><code>bash src/himori/ros2/test/sim_test.sh    # 走行、停止、旋回、センサ
+bash src/himori/ros2/test/nav_test.sh    # 地図作りと自律移動</code></pre>
+</main>
+<footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>
+</body></html>

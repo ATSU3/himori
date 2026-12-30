@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>himori_description</name><version>0.1.0</version>
+  <description>灯守 HIMORI (TurtleBot3 Burger と同じ駆動・センサ構成 + IMX219) の URDF とメッシュ</description>
+  <maintainer email="47857799+ATSU3@users.noreply.github.com">ATSU3</maintainer><license>Apache-2.0</license><license file="../../LICENSES/CERN-OHL-S-2.0.txt">CERN-OHL-S-2.0</license><!-- meshes/ は CERN-OHL-S-2.0 -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend><exec_depend>joint_state_publisher</exec_depend><exec_depend>xacro</exec_depend><exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

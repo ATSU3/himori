@@ -1,0 +1,11 @@
+<h1>部品</h1><p class="lead">「回して見る」で立体を確かめ、「STL」で保存できます。名前の横の個数だけ印刷してください。</p>
+<p>A1 mini を使う場合は、板に並べて設定まで入れた <a href="{{REPO}}/tree/main/hardware/3mf">Bambu Studio 用のデータ</a>があります。</p>
+{{PARTS}}
+<dialog id="d" aria-labelledby="dt"><div class="bar"><h2 id="dt"></h2><form method="dialog"><button class="btn" style="margin:0">閉じる</button></form></div><div class="view" id="v" style="height:min(60vh,480px)"></div></dialog>
+<script type="module">
+import {stage,stl,material} from './assets/viewer.js';
+const d=document.getElementById('d'),v=document.getElementById('v');let s;
+document.querySelectorAll('[data-stl]').forEach(b=>b.onclick=async()=>{document.getElementById('dt').textContent=b.dataset.name;d.showModal();v.innerHTML='<p class="msg">読み込み中</p>';
+try{const st=s=stage(v,{floor:false});const m=await stl(b.dataset.stl,material(b.dataset.gold==='1'),.001);if(s!==st)return;v.querySelector('.msg').remove();st.scene.add(m);st.fit(m,[1,-1.1,.9])}catch{v.innerHTML='<p class="msg">立体を表示できませんでした。STL を保存して開いてください。</p>'}});
+d.addEventListener('close',()=>{s?.stop();s=null;v.innerHTML=''});
+</script>

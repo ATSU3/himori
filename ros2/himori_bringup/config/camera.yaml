@@ -1,0 +1,9 @@
+# IMX219 (Raspberry Pi Camera V2 互換) を camera_ros (libcamera) で読む
+/**:
+  ros__parameters:
+    width: 640
+    height: 480
+    format: "BGR888"
+    role: "video"
+    frame_id: "camera_optical_frame"
+    FrameDurationLimits: [66667, 66667]   # 15 fps。Pi 4 の発熱を抑える

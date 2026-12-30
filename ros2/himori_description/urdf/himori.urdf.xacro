@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- 灯守 HIMORI。車輪とキャスターの位置は TurtleBot3 Burger と同じ (輪距 160 mm, 車輪半径 33 mm) なので、OpenCR は純正ファームのまま使う。
+     xacro himori.urdf.xacro            実機用
+     xacro himori.urdf.xacro sim:=true  Gazebo 用 -->
+<robot name="himori" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="sim" default="false"/>
+  <xacro:include filename="$(find himori_description)/urdf/common.xacro"/>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0.010"/></joint>
+  <link name="base_link">
+    <xacro:vis mesh="body_black" mat="urushi"/><xacro:vis mesh="body_gold" mat="gold"/><xacro:vis mesh="electronics" mat="parts"/>
+    <collision><origin xyz="-0.032 0 0.0685"/><geometry><box size="0.139 0.139 0.137"/></geometry></collision>
+    <collision><origin xyz="-0.032 0 0.1455"/><geometry><cylinder radius="0.052" length="0.017"/></geometry></collision>
+    <!-- 転び止め4本: 床から 4.5 mm -->
+    <xacro:macro name="foot" params="x y"><collision><origin xyz="${x} ${y} -0.0029"/><geometry><cylinder radius="0.0055" length="0.0052"/></geometry></collision></xacro:macro>
+    <xacro:foot x="0.029" y="0.047"/><xacro:foot x="0.029" y="-0.047"/><xacro:foot x="-0.093" y="0.047"/><xacro:foot x="-0.093" y="-0.047"/>
+    <xacro:box_inertia m="${BASE_M}" x="0.139" y="0.139" z="0.16" xyz="${BASE_X} 0 ${BASE_Z}"/>
+  </link>
+
+  <joint name="chochin_joint" type="fixed"><parent link="base_link"/><child link="chochin_link"/><origin xyz="-0.032 0 0.2486"/></joint>
+  <link name="chochin_link">
+    <xacro:vis mesh="chochin" mat="washi" xyz="0.032 0 -0.2486"/><xacro:vis mesh="led" mat="akari" xyz="0.032 0 -0.2486"/>
+    <collision><geometry><sphere radius="0.0925"/></geometry></collision>
+    <xacro:box_inertia m="${HEAD_M}" x="0.12" y="0.10" z="0.21" xyz="${HEAD_X+0.032} 0 ${HEAD_Z-0.2486}"/>
+  </link>
+
+  <xacro:macro name="wheel" params="side s">
+    <joint name="wheel_${side}_joint" type="continuous"><parent link="base_link"/><child link="wheel_${side}_link"/><origin xyz="0 ${s*0.080} 0.023" rpy="${-pi/2} 0 0"/><axis xyz="0 0 1"/></joint>
+    <link name="wheel_${side}_link">
+      <xacro:vis mesh="wheel_${side}" mat="rubber" rpy="${pi/2} 0 0"/>
+      <collision><geometry><cylinder radius="0.033" length="0.018"/></geometry></collision>
+      <inertial><mass value="0.0285"/><inertia ixx="1.12e-05" ixy="0" ixz="0" iyy="1.12e-05" iyz="0" izz="2.07e-05"/></inertial>
+    </link>
+  </xacro:macro>
+  <xacro:wheel side="left" s="1"/><xacro:wheel side="right" s="-1"/>
+
+  <joint name="caster_back_joint" type="fixed"><parent link="base_link"/><child link="caster_back_link"/><origin xyz="-0.081 0 -0.005"/></joint>
+  <link name="caster_back_link">
+    <collision><geometry><sphere radius="0.005"/></geometry></collision>
+    <inertial><mass value="0.014"/><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/></inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="-0.032 0 0.062"/></joint><link name="imu_link"/>
+
+  <joint name="scan_joint" type="fixed"><parent link="base_link"/><child link="base_scan"/><origin xyz="-0.032 0 ${scan_z}" rpy="0 0 ${scan_yaw}"/></joint>
+  <link name="base_scan">
+    <xacro:vis mesh="lidar" mat="parts" xyz="0 0 -0.0269"/>
+    <collision><origin xyz="0 0 -0.0099"/><geometry><cylinder radius="0.0275" length="0.034"/></geometry></collision>
+    <inertial><mass value="0.042"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+
+  <joint name="camera_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="${cam_x} 0 ${cam_z}"/></joint>
+  <link name="camera_link"><xacro:vis mesh="camera" mat="parts" xyz="-0.006 0 0"/></link>
+  <joint name="camera_optical_joint" type="fixed"><parent link="camera_link"/><child link="camera_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/></joint>
+  <link name="camera_optical_frame"/>
+
+  <xacro:if value="$(arg sim)"><xacro:include filename="$(find himori_description)/urdf/himori.gazebo.xacro"/></xacro:if>
+</robot>
