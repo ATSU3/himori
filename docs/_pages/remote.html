@@ -1,0 +1,19 @@
+<h1>遠隔操作</h1><p class="lead">家の中でも外でも、スマホや PC の画面から灯守を動かせます。操作画面は「灯守 采配」という別のリポジトリにあります。</p>
+<div class="note"><p>組み立てた実機での確認はまだです。通信が切れたら止まる作りですが、見える所に人がいるときだけ動かしてください。</p></div>
+<p><a class="btn" href="https://atsu3.github.io/himori-saihai/docs/index.html">お試し画面を動かす</a><a class="btn sub" href="https://atsu3.github.io/himori-saihai/docs/setup.html">準備の手順</a></p>
+<h2>しくみ</h2>
+<figure class="fig"><img src="images/guide/kousei.svg" width="900" height="520" alt="手元の画面、Home Assistant、ロボットの 3 つが Tailscale でつながる図"></figure>
+<h2>2 つのリポジトリの使い分け</h2>
+<div class="scroll"><table><thead><tr><th>したいこと</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>部品を印刷して組み立てる</td><td><a href="{{REPO}}">himori</a></td></tr>
+<tr><td>シミュレーションや、ロボットだけで動かす</td><td>himori</td></tr>
+<tr><td>スマホから見る、動かす、灯りを変える</td><td>himori と <a href="https://github.com/ATSU3/himori-saihai">himori-saihai</a></td></tr>
+<tr><td>別の ROS 2 ロボットを HA につなぐ</td><td>himori-saihai だけ。トピックの名前を合わせる</td></tr></tbody></table></div>
+<p>ロボットのラズパイには両方を入れます。同じ <code>~/himori_ws/src</code> に並べて置き、一緒にビルドします。</p>
+<pre><code>cd ~/himori_ws/src
+git clone {{REPO}}.git
+git clone https://github.com/ATSU3/himori-saihai.git
+cd ~/himori_ws &amp;&amp; colcon build --symlink-install</code></pre>
+<h2>必要なもの</h2>
+<ul><li><strong>ロボットの Raspberry Pi 4</strong>: ROS 2、himori、つなぎ役、Tailscale。</li><li><strong>Home Assistant を動かす機械</strong>: 別のラズパイ、余っている PC、Proxmox の仮想マシンなど。ロボットのラズパイとは分けます。</li><li><strong>スマホか PC</strong>: ブラウザか Home Assistant のアプリと、Tailscale。</li></ul>
+<p>入れ方と設定は「<a href="https://atsu3.github.io/himori-saihai/docs/setup.html">Home Assistant の準備</a>」にまとめています。</p>

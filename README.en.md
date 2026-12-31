@@ -29,6 +29,9 @@ The full [documentation site](https://atsu3.github.io/himori/) is in Japanese an
 ## Bill of materials
 HIMORI uses a TurtleBot3 Burger kit with a **Raspberry Pi 4**. See [`hardware/BOM.md`](hardware/BOM.md) (Japanese) or [`BOM.csv`](hardware/BOM.csv) for quantities and shop links.
 
+## Remote control
+The Home Assistant control panel lives in a separate repository, [himori-saihai](https://github.com/ATSU3/himori-saihai). HIMORI works without it.
+
 ## Wiring notes
 Disconnect the battery first. Lengths are estimates from CAD, and the LED wiring has not been tested on hardware yet.
 
