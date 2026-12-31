@@ -2,15 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>組み立て | 灯守 HIMORI</title>
 <meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="print.html">印刷</a><a href="assembly.html" aria-current=page>組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html" aria-current=page>組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
 <main>
 <h1>組み立て</h1><p class="lead">重箱を先に組み、その上で提灯を張ります。提灯は、順番を変えるとカメラの腕が口を通らなくなります。</p>
 <div class="note"><p>この手順は CAD の上で確かめたものです。実物を最後まで組み立てた確認は、まだできていません。</p></div>
-<h2 id="bom">印刷以外に使うもの</h2><div class="scroll"><table><thead><tr><th>もの</th><th>数</th><th>補足</th></tr></thead><tbody>
-<tr><td>TurtleBot3 Burger 一式</td><td>1</td><td>XL430-W250-T 2 個、OpenCR 1.0、Raspberry Pi 4、LDS-03、USB2LDS、電池 LB-012、車輪、ボールキャスターを使う。板と支柱は使わない</td></tr>
-<tr><td>提灯</td><td>1</td><td>横幅 185 mm、口の間隔 185 mm。口の内径は上 74 mm、下 52 mm</td></tr><tr><td>IMX219 カメラ</td><td>1</td><td>Raspberry Pi Camera V2 互換</td></tr><tr><td>カメラ用 FFC ケーブル</td><td>1</td><td>両端とも 15 ピン(1 mm 間隔)、50 cm。付属の 15 cm では届かない</td></tr><tr><td>LiDAR の延長線</td><td>1</td><td>LiDAR から USB2LDS まで約 35 cm。付属の線が短い場合だけ</td></tr><tr><td>L 型 micro-USB 変換</td><td>1</td><td>OpenCR の背面のすき間が 24 mm のため</td></tr>
-<tr><td>LED テープ</td><td>約 17.5 cm</td><td>M5Stack SK6812(A093)など。5V、60 個/m、幅 10 mm、コネクタ付き。<a href="wiring.html#led">付け方</a></td></tr><tr><td>Grove 4 ピン → メスのジャンパー線</td><td>1</td><td>20 cm</td></tr>
-<tr><td>ねじ</td><td></td><td>モーター M2.5×8 を 8 本、キャスター M3×10 とナットを 4 組、カメラ M2×12 と 5 mm スペーサを 4 組、LiDAR M2.5 とナットを 4 組。長さは図面からの計算なので、実物で確かめてから買う</td></tr></tbody></table></div>
+<h2 id="bom">印刷以外に使うもの</h2><p>TurtleBot3 Burger 一式(Raspberry Pi 4 を含む)、カメラ、LED テープ、提灯、ケーブル、ねじを使います。数と買える場所は「<a href="bom.html">部品表(BOM)</a>」にまとめています。TurtleBot3 の板と支柱は使いません。</p>
 <h2>重箱</h2><ol class="steps">
 <li>モーター受けに XL430 をねじで留める。一の重の中で舌を鉤の間に落とし、外へ 9 mm 滑らせてカチッと止める。外から車輪を付ける。</li>
 <li>転び止め 4 本を底にはめる。キャスターをねじで留める。引き出しに金具を付け、電池を載せて差し込む。</li>
@@ -26,7 +22,7 @@
 <li>「支柱 上」を継手へまっすぐ押し込む。向きが合うまで回しながら探す。</li>
 <li>上の口を傾け、「上の受け」の張り出しに片側ずつ掛ける。受けをカチカチ引き上げて紙を張る。</li>
 <li>上輪と雪吊りをはめる。LiDAR の線を支柱に通し、LiDAR 台をはめて LDS-03 をねじで留める。</li>
-<li>穴の真ん中にレンズがあることを確かめ、目の輪を腕にはめる。花弁 5 枚を押し込む。</li></ol>
+<li>机の上で、花弁 5 枚を目の輪にパチッとはめる。穴の真ん中にレンズがあることを確かめ、目の輪を腕にはめる。<a href="wiring.html#flower">付け方の絵</a></li></ol>
 <h2>配線</h2><p>LED、カメラ、LiDAR のつなぎ方は、イラスト付きで「<a href="wiring.html">配線と注意点</a>」にまとめています。</p>
 <h2>使うときの注意</h2><ul><li><strong>低い物が見えません。</strong>LiDAR は高さ約 42 cm にあるので、座卓、座布団、敷居は映りません。</li><li><strong>重心が高めです。</strong>計算では高さ 119 mm にあり、急停止で前へ傾くおそれがあります。加速度を 0.6 m/s² までに抑え、底の四隅に転び止めを付けています。</li><li><strong>持ち運ぶときは一の重を下から持ちます。</strong>頭や提灯を持って振り回さないでください。</li></ul>
 </main>

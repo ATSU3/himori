@@ -9,7 +9,7 @@
 > [!WARNING]
 > **試作中です。** 部品を順番に印刷して確かめている途中で、全体を組み立てた実機はまだありません。上の絵は完成イメージ(CG)です。
 
-- 大きさ 192 × 185 × 426 mm、質量は約 1.45 kg の見込み
+- 大きさ 193 × 185 × 426 mm、質量は約 1.45 kg の見込み
 - 印刷した部品どうしは、ねじなしで「パチッ」とはまる
 - 黒と金の 2 色。全部の部品が 180 mm 角の造形範囲に入る
 
@@ -18,6 +18,7 @@
 |---|---|
 | 部品を印刷する | [はめ合いの試し](hardware/stl/0_fit_test/00_fit_test.stl)を先に印刷し、[印刷のページ](https://atsu3.github.io/himori/docs/print.html)へ |
 | 部品を選ぶ | [hardware/](hardware/README.md) に絵つきの一覧 |
+| 市販の部品をそろえる | [部品表(BOM)](hardware/BOM.md)に数と購入先。頭脳は Raspberry Pi 4 |
 | 組み立てる | [組み立てのページ](https://atsu3.github.io/himori/docs/assembly.html) |
 | 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
@@ -45,6 +46,11 @@
 
 <p align="center"><img src="docs/images/guide/lantern_hole.svg" width="80%" alt="印を付け、内側に厚紙を当てて上下をカッター、左右を小さなはさみで切り、角を補強して目の輪で隠す"></p>
 
+### 梅の花はパチッとはめる
+花弁 5 枚は、裏の柱を目の輪の穴に合わせて押すと留まります。接着剤は使いません。[詳しい付け方](https://atsu3.github.io/himori/docs/wiring.html#flower)
+
+<p align="center"><img src="docs/images/guide/flower_snap.svg" width="80%" alt="花弁の柱を輪の穴に合わせて押すと、爪がかかって留まる"></p>
+
 ### そのほかの注意
 | 注意 | 理由 |
 |---|---|
@@ -60,6 +66,7 @@ hardware/            印刷する部品
   stl/               STL。色と場所ごとに 5 つのフォルダ
   3mf/               Bambu Lab A1 mini 用のデータ
   parts.json         部品の名前、個数、大きさ
+  BOM.md / BOM.csv   市販の部品と購入先(元のデータは bom.json)
 ros2/                ROS 2 Jazzy のパッケージ
   himori_description URDF / xacro とメッシュ
   himori_bringup     実機、Gazebo、Nav2 の起動と、灯りの制御
@@ -67,7 +74,7 @@ ros2/                ROS 2 Jazzy のパッケージ
 docs/                説明サイト (GitHub Pages)
 tools/               サイトとメッシュを作る道具
 ```
-部品の表と説明サイトは `python3 tools/build_docs.py` で作り直せます。直すのは `docs/_pages/` と `hardware/parts.json` です。
+部品の表と説明サイトは `python3 tools/build_docs.py` で作り直せます。直すのは `docs/_pages/`、`hardware/parts.json`、`hardware/bom.json` です。
 
 ## ライセンス
 Copyright © 2026 ATSU3

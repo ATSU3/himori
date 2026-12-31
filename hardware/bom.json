@@ -1,0 +1,369 @@
+[
+ {
+  "id": "core",
+  "title": "本体(TurtleBot3 Burger)",
+  "lead": "2 行目からの 9 点は、TurtleBot3 Burger のセットに入っています。セットを買えば、単品で買う必要はありません。",
+  "items": [
+   {
+    "name": "TurtleBot3 Burger RPi4 4GB(ACアダプター付き)",
+    "qty": "1",
+    "note": "品番 901-0118-501。LiDAR が LDS-03 の版かを、買う前に店へ確認する。94,875円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=352"
+     },
+     {
+      "label": "ROBOTIS 海外",
+      "url": "https://en.robotis.com/shop_en/item.php?it_id=901-0118-201"
+     }
+    ]
+   },
+   {
+    "name": "Raspberry Pi 4 Model B(4GB)",
+    "qty": "セットに1",
+    "note": "頭脳。ROS 2、カメラ、灯りを動かす。Pi 5 はカメラの端子が違うので、この設計には合わない",
+    "links": [
+     {
+      "label": "スイッチサイエンス",
+      "url": "https://www.switch-science.com/products/5680"
+     },
+     {
+      "label": "秋月電子",
+      "url": "https://akizukidenshi.com/catalog/g/g116834/"
+     }
+    ]
+   },
+   {
+    "name": "OpenCR 1.0",
+    "qty": "セットに1",
+    "note": "モーターの制御と電源の基板。傾きセンサー(IMU)も載っている。33,000円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=155"
+     },
+     {
+      "label": "ROBOTIS 海外",
+      "url": "https://en.robotis.com/shop_en/item.php?it_id=903-0257-000"
+     }
+    ]
+   },
+   {
+    "name": "DYNAMIXEL XL430-W250-T",
+    "qty": "セットに2",
+    "note": "左右の車輪のモーター。1 個 4,070円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=40"
+     },
+     {
+      "label": "ROBOTIS 海外",
+      "url": "https://en.robotis.com/shop_en/item.php?it_id=902-0135-000"
+     }
+    ]
+   },
+   {
+    "name": "LiDAR LDS-03",
+    "qty": "セットに1",
+    "note": "周りの壁までの距離を測る。単品の国内ページは見つかっていない。旧型の LDS-02 は、この LiDAR 台に合わない",
+    "links": [
+     {
+      "label": "仕様(公式)",
+      "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/"
+     }
+    ]
+   },
+   {
+    "name": "USB2LDS(LiDAR の変換基板)",
+    "qty": "セットに1",
+    "note": "LiDAR をラズパイの USB につなぐ。LDS-03 用のものを使う。古い版は互換性がない",
+    "links": [
+     {
+      "label": "仕様(公式)",
+      "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/"
+     }
+    ]
+   },
+   {
+    "name": "電池 LB-012(11.1V 1800mAh)",
+    "qty": "セットに1",
+    "note": "引き出しの大きさをこの電池に合わせている。7,656円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=169"
+     },
+     {
+      "label": "ROBOTIS 海外",
+      "url": "https://en.robotis.com/shop_en/item.php?it_id=903-0210-000"
+     }
+    ]
+   },
+   {
+    "name": "車輪とタイヤ ISW-01",
+    "qty": "セットに1組",
+    "note": "2 個入り 1,122円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=9"
+     }
+    ]
+   },
+   {
+    "name": "ボールキャスター A01",
+    "qty": "セットに1",
+    "note": "後ろの支え。363円",
+    "links": [
+     {
+      "label": "ROBOTIS 日本",
+      "url": "https://e-shop.robotis.co.jp/product.php?id=7"
+     }
+    ]
+   },
+   {
+    "name": "充電器(LBC-010 など)",
+    "qty": "セットに1",
+    "note": "LB-012 に対応した専用の充電器だけを使う",
+    "links": [
+     {
+      "label": "充電器の一覧",
+      "url": "https://e-shop.robotis.co.jp/list.php?c_id=119"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "module",
+  "title": "センサー・灯り・音",
+  "lead": "TurtleBot3 のセットとは別に用意します。",
+  "items": [
+   {
+    "name": "Arducam IMX219 カメラ",
+    "qty": "1",
+    "note": "ロボットの目。25 × 24 mm の基板と、小さな標準レンズのもの",
+    "links": [
+     {
+      "label": "Amazon",
+      "url": "https://www.amazon.co.jp/dp/B09V576TFN"
+     }
+    ]
+   },
+   {
+    "name": "M5Stack SK6812 LEDテープ 50cm(A093)",
+    "qty": "1",
+    "note": "提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm",
+    "links": [
+     {
+      "label": "スイッチサイエンス",
+      "url": "https://www.switch-science.com/products/6914"
+     },
+     {
+      "label": "Amazon",
+      "url": "https://www.amazon.co.jp/dp/B0D77Z3RVN"
+     }
+    ]
+   },
+   {
+    "name": "USB接続ミニマイク(ADA-3367)",
+    "qty": "任意 1",
+    "note": "声の聞き取り用。この型番での動作は未確認。1,265円",
+    "links": [
+     {
+      "label": "スイッチサイエンス",
+      "url": "https://www.switch-science.com/products/3151"
+     }
+    ]
+   },
+   {
+    "name": "USB接続ミニステレオスピーカー(ADA-3369)",
+    "qty": "任意 1",
+    "note": "鳴き声用の候補。84 × 43 × 32 mm。重箱の中の置き場所と動作は未確認",
+    "links": [
+     {
+      "label": "スイッチサイエンス",
+      "url": "https://www.switch-science.com/products/3152"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wire",
+  "title": "配線・ケーブル",
+  "lead": "",
+  "items": [
+   {
+    "name": "カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔)",
+    "qty": "1",
+    "note": "カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない",
+    "links": [
+     {
+      "label": "Amazon",
+      "url": "https://www.amazon.co.jp/dp/B00POUXQRU"
+     },
+     {
+      "label": "Amazon 別の候補",
+      "url": "https://www.amazon.co.jp/dp/B07SM6JTTM"
+     }
+    ]
+   },
+   {
+    "name": "Grove 4 ピン → メスのジャンパー線 20 cm",
+    "qty": "1",
+    "note": "LED テープとラズパイをつなぐ。5 本組のうち 1 本を使う",
+    "links": [
+     {
+      "label": "Amazon",
+      "url": "https://www.amazon.co.jp/dp/B08KXQYJDH"
+     }
+    ]
+   },
+   {
+    "name": "L 型 micro-USB 変換アダプタ",
+    "qty": "1",
+    "note": "OpenCR の後ろのすき間が 24 mm しかないため。データ通信に対応したもの。左右の向きは実物で確かめる",
+    "links": [
+     {
+      "label": "エレコム",
+      "url": "https://www.elecom.co.jp/products/TB-MBFMBR01BK.html"
+     }
+    ]
+   },
+   {
+    "name": "LiDAR の延長線",
+    "qty": "必要なら 1",
+    "note": "LiDAR から変換基板まで約 35 cm。付属の線の長さと端子を測ってから選ぶので、リンクは載せていない",
+    "links": []
+   },
+   {
+    "name": "microSD カード(32GB 以上)",
+    "qty": "1",
+    "note": "セットに無い場合だけ。容量は商品ページで確かめる",
+    "links": [
+     {
+      "label": "秋月電子",
+      "url": "https://akizukidenshi.com/catalog/g/g115181/"
+     }
+    ]
+   },
+   {
+    "name": "細い結束バンド、絶縁テープ",
+    "qty": "少し",
+    "note": "変換基板と LED テープの固定。幅 2.5 mm 前後",
+    "links": []
+   }
+  ]
+ },
+ {
+  "id": "screw",
+  "title": "ねじ",
+  "lead": "長さは図面からの計算です。TurtleBot3 のセットに余りがあれば使えます。実物で確かめてから買ってください。",
+  "items": [
+   {
+    "name": "M2.5 × 8 mm",
+    "qty": "8",
+    "note": "モーター XL430 用",
+    "links": [
+     {
+      "label": "モノタロウで探す",
+      "url": "https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/"
+     }
+    ]
+   },
+   {
+    "name": "M3 × 10 mm とナット",
+    "qty": "各 4",
+    "note": "ボールキャスター用",
+    "links": [
+     {
+      "label": "モノタロウで探す",
+      "url": "https://www.monotaro.com/s/q-M3%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2010mm/"
+     }
+    ]
+   },
+   {
+    "name": "M2 × 12 mm とナット",
+    "qty": "各 4",
+    "note": "カメラ用",
+    "links": [
+     {
+      "label": "モノタロウで探す",
+      "url": "https://www.monotaro.com/s/q-M2%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2012mm/"
+     }
+    ]
+   },
+   {
+    "name": "M2 用スペーサ 5 mm(中空)",
+    "qty": "4",
+    "note": "カメラと腕の間に入れる",
+    "links": [
+     {
+      "label": "モノタロウで探す",
+      "url": "https://www.monotaro.com/s/attr_f2-M2/q-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B5%E3%83%BC%205mm/"
+     }
+    ]
+   },
+   {
+    "name": "M2.5 とナット",
+    "qty": "各 4",
+    "note": "LiDAR 用。長さは LiDAR の耳の厚みを測って決める",
+    "links": [
+     {
+      "label": "モノタロウで探す",
+      "url": "https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mat",
+  "title": "提灯と材料",
+  "lead": "",
+  "items": [
+   {
+    "name": "紙の提灯",
+    "qty": "1",
+    "note": "横幅 185 mm、口の間隔 185 mm、口の内径は上 74 mm・下 52 mm。右の商品は近い大きさの候補で、口の寸法は未確認。合わないと口の部品が付かない",
+    "links": [
+     {
+      "label": "Amazon(20 cm の候補)",
+      "url": "https://www.amazon.co.jp/dp/B09SZ3YR3V"
+     }
+    ]
+   },
+   {
+    "name": "PLA マット 黒 1 kg",
+    "qty": "1",
+    "note": "黒と金を合わせて約 0.9 kg。Bambu Lab のマットの黒ではめ合いを確認した",
+    "links": [
+     {
+      "label": "Bambu Lab 日本",
+      "url": "https://jp.store.bambulab.com/products/pla-matte-filament"
+     }
+    ]
+   },
+   {
+    "name": "PLA 金 1 kg",
+    "qty": "1",
+    "note": "ゴールドの在庫は商品ページで確かめる",
+    "links": [
+     {
+      "label": "Bambu Lab 日本",
+      "url": "https://jp.store.bambulab.com/products/pla-basic-filament"
+     }
+    ]
+   },
+   {
+    "name": "薄い和紙かテープ",
+    "qty": "少し",
+    "note": "提灯の穴の角を裏から補強する",
+    "links": []
+   }
+  ]
+ }
+]

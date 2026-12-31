@@ -52,11 +52,11 @@
 | <img src="../docs/images/parts/14_upper_ring.png" width="110" alt="上輪"> | **上輪**<br>雪吊りの土台 | Upper ring | 1 | 90 × 90 × 11 | [14_upper_ring.stl](stl/3_lantern_head_black/14_upper_ring.stl) |
 | <img src="../docs/images/parts/16_lidar_mount.png" width="110" alt="LiDAR台"> | **LiDAR台**<br>LDS-03をねじで留める | LiDAR mount (LDS-03) | 1 | 66 × 66 × 10 | [16_lidar_mount.stl](stl/3_lantern_head_black/16_lidar_mount.stl) |
 | <img src="../docs/images/parts/17_joint_camera_arm.png" width="110" alt="継手とカメラ腕"> | **継手とカメラ腕**<br>支柱の上下をつなぎ、カメラを持つ | Joint and camera arm (needs support) | 1 | 108 × 49 × 41 | [17_joint_camera_arm.stl](stl/3_lantern_head_black/17_joint_camera_arm.stl) |
-| <img src="../docs/images/parts/18_eye_ring.png" width="110" alt="目の輪"> | **目の輪**<br>カメラのまわりの丸い枠 | Eye ring | 1 | 76 × 76 × 21 | [18_eye_ring.stl](stl/3_lantern_head_black/18_eye_ring.stl) |
+| <img src="../docs/images/parts/18_eye_ring.png" width="110" alt="目の輪"> | **目の輪**<br>カメラのまわりの丸い枠。花弁を留める爪がある | Eye ring | 1 | 76 × 76 × 21 | [18_eye_ring.stl](stl/3_lantern_head_black/18_eye_ring.stl) |
 
 ## 提灯と頭(金) / Lantern and head, gold
 
 | 絵 | 部品 | Part | 個数 | 大きさ (mm) | STL |
 |---|---|---|---|---|---|
 | <img src="../docs/images/parts/15_yukitsuri_cone.png" width="110" alt="雪吊り"> | **雪吊り**<br>兼六園の雪吊りをかたどった頭 | Yukitsuri cone | 1 | 86 × 86 × 22 | [15_yukitsuri_cone.stl](stl/4_lantern_head_gold/15_yukitsuri_cone.stl) |
-| <img src="../docs/images/parts/19_petal_x5.png" width="110" alt="梅鉢の花弁"> | **梅鉢の花弁**<br>目の輪に付ける5枚 | Umebachi petal | 5 | 19 × 19 × 3 | [19_petal_x5.stl](stl/4_lantern_head_gold/19_petal_x5.stl) |
+| <img src="../docs/images/parts/19_petal_x5.png" width="110" alt="梅鉢の花弁"> | **梅鉢の花弁**<br>裏の柱で、目の輪にパチッと留まる | Umebachi petal (snap-in) | 5 | 19 × 19 × 8 | [19_petal_x5.stl](stl/4_lantern_head_gold/19_petal_x5.stl) |

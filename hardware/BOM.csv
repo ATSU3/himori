@@ -1,0 +1,68 @@
+﻿分類,もの,数,補足,購入先,URL
+本体(TurtleBot3 Burger),TurtleBot3 Burger RPi4 4GB(ACアダプター付き),1,"品番 901-0118-501。LiDAR が LDS-03 の版かを、買う前に店へ確認する。94,875円",ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=352
+本体(TurtleBot3 Burger),TurtleBot3 Burger RPi4 4GB(ACアダプター付き),1,"品番 901-0118-501。LiDAR が LDS-03 の版かを、買う前に店へ確認する。94,875円",ROBOTIS 海外,https://en.robotis.com/shop_en/item.php?it_id=901-0118-201
+本体(TurtleBot3 Burger),Raspberry Pi 4 Model B(4GB),セットに1,頭脳。ROS 2、カメラ、灯りを動かす。Pi 5 はカメラの端子が違うので、この設計には合わない,スイッチサイエンス,https://www.switch-science.com/products/5680
+本体(TurtleBot3 Burger),Raspberry Pi 4 Model B(4GB),セットに1,頭脳。ROS 2、カメラ、灯りを動かす。Pi 5 はカメラの端子が違うので、この設計には合わない,秋月電子,https://akizukidenshi.com/catalog/g/g116834/
+本体(TurtleBot3 Burger),OpenCR 1.0,セットに1,"モーターの制御と電源の基板。傾きセンサー(IMU)も載っている。33,000円",ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=155
+本体(TurtleBot3 Burger),OpenCR 1.0,セットに1,"モーターの制御と電源の基板。傾きセンサー(IMU)も載っている。33,000円",ROBOTIS 海外,https://en.robotis.com/shop_en/item.php?it_id=903-0257-000
+本体(TurtleBot3 Burger),DYNAMIXEL XL430-W250-T,セットに2,"左右の車輪のモーター。1 個 4,070円",ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=40
+本体(TurtleBot3 Burger),DYNAMIXEL XL430-W250-T,セットに2,"左右の車輪のモーター。1 個 4,070円",ROBOTIS 海外,https://en.robotis.com/shop_en/item.php?it_id=902-0135-000
+本体(TurtleBot3 Burger),LiDAR LDS-03,セットに1,周りの壁までの距離を測る。単品の国内ページは見つかっていない。旧型の LDS-02 は、この LiDAR 台に合わない,仕様(公式),https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/
+本体(TurtleBot3 Burger),USB2LDS(LiDAR の変換基板),セットに1,LiDAR をラズパイの USB につなぐ。LDS-03 用のものを使う。古い版は互換性がない,仕様(公式),https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/
+本体(TurtleBot3 Burger),電池 LB-012(11.1V 1800mAh),セットに1,"引き出しの大きさをこの電池に合わせている。7,656円",ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=169
+本体(TurtleBot3 Burger),電池 LB-012(11.1V 1800mAh),セットに1,"引き出しの大きさをこの電池に合わせている。7,656円",ROBOTIS 海外,https://en.robotis.com/shop_en/item.php?it_id=903-0210-000
+本体(TurtleBot3 Burger),車輪とタイヤ ISW-01,セットに1組,"2 個入り 1,122円",ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=9
+本体(TurtleBot3 Burger),ボールキャスター A01,セットに1,後ろの支え。363円,ROBOTIS 日本,https://e-shop.robotis.co.jp/product.php?id=7
+本体(TurtleBot3 Burger),充電器(LBC-010 など),セットに1,LB-012 に対応した専用の充電器だけを使う,充電器の一覧,https://e-shop.robotis.co.jp/list.php?c_id=119
+センサー・灯り・音,Arducam IMX219 カメラ,1,ロボットの目。25 × 24 mm の基板と、小さな標準レンズのもの,Amazon,https://www.amazon.co.jp/dp/B09V576TFN
+センサー・灯り・音,M5Stack SK6812 LEDテープ 50cm(A093),1,提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm,スイッチサイエンス,https://www.switch-science.com/products/6914
+センサー・灯り・音,M5Stack SK6812 LEDテープ 50cm(A093),1,提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm,Amazon,https://www.amazon.co.jp/dp/B0D77Z3RVN
+センサー・灯り・音,USB接続ミニマイク(ADA-3367),任意 1,"声の聞き取り用。この型番での動作は未確認。1,265円",スイッチサイエンス,https://www.switch-science.com/products/3151
+センサー・灯り・音,USB接続ミニステレオスピーカー(ADA-3369),任意 1,鳴き声用の候補。84 × 43 × 32 mm。重箱の中の置き場所と動作は未確認,スイッチサイエンス,https://www.switch-science.com/products/3152
+配線・ケーブル,カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔),1,カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない,Amazon,https://www.amazon.co.jp/dp/B00POUXQRU
+配線・ケーブル,カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔),1,カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない,Amazon 別の候補,https://www.amazon.co.jp/dp/B07SM6JTTM
+配線・ケーブル,Grove 4 ピン → メスのジャンパー線 20 cm,1,LED テープとラズパイをつなぐ。5 本組のうち 1 本を使う,Amazon,https://www.amazon.co.jp/dp/B08KXQYJDH
+配線・ケーブル,L 型 micro-USB 変換アダプタ,1,OpenCR の後ろのすき間が 24 mm しかないため。データ通信に対応したもの。左右の向きは実物で確かめる,エレコム,https://www.elecom.co.jp/products/TB-MBFMBR01BK.html
+配線・ケーブル,LiDAR の延長線,必要なら 1,LiDAR から変換基板まで約 35 cm。付属の線の長さと端子を測ってから選ぶので、リンクは載せていない,,
+配線・ケーブル,microSD カード(32GB 以上),1,セットに無い場合だけ。容量は商品ページで確かめる,秋月電子,https://akizukidenshi.com/catalog/g/g115181/
+配線・ケーブル,細い結束バンド、絶縁テープ,少し,変換基板と LED テープの固定。幅 2.5 mm 前後,,
+ねじ,M2.5 × 8 mm,8,モーター XL430 用,モノタロウで探す,https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/
+ねじ,M3 × 10 mm とナット,各 4,ボールキャスター用,モノタロウで探す,https://www.monotaro.com/s/q-M3%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2010mm/
+ねじ,M2 × 12 mm とナット,各 4,カメラ用,モノタロウで探す,https://www.monotaro.com/s/q-M2%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2012mm/
+ねじ,M2 用スペーサ 5 mm(中空),4,カメラと腕の間に入れる,モノタロウで探す,https://www.monotaro.com/s/attr_f2-M2/q-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B5%E3%83%BC%205mm/
+ねじ,M2.5 とナット,各 4,LiDAR 用。長さは LiDAR の耳の厚みを測って決める,モノタロウで探す,https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/
+提灯と材料,紙の提灯,1,横幅 185 mm、口の間隔 185 mm、口の内径は上 74 mm・下 52 mm。右の商品は近い大きさの候補で、口の寸法は未確認。合わないと口の部品が付かない,Amazon(20 cm の候補),https://www.amazon.co.jp/dp/B09SZ3YR3V
+提灯と材料,PLA マット 黒 1 kg,1,黒と金を合わせて約 0.9 kg。Bambu Lab のマットの黒ではめ合いを確認した,Bambu Lab 日本,https://jp.store.bambulab.com/products/pla-matte-filament
+提灯と材料,PLA 金 1 kg,1,ゴールドの在庫は商品ページで確かめる,Bambu Lab 日本,https://jp.store.bambulab.com/products/pla-basic-filament
+提灯と材料,薄い和紙かテープ,少し,提灯の穴の角を裏から補強する,,
+印刷する部品 黒,はめ合いの試し,1,最初に印刷して、爪のきつさを確かめる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/0_fit_test/00_fit_test.stl
+印刷する部品 黒,一の重,1,いちばん下の箱。モーターと電池が入る,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/01_base_box.stl
+印刷する部品 黒,共通段,2,基板を入れる段。同じ物を2つ重ねる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/02_common_tier_x2.stl
+印刷する部品 黒,蓋,1,重箱のふた。上に提灯が載る,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/04_lid.stl
+印刷する部品 黒,モーター受け 左,1,左の車輪のモーターを留める,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/06_motor_mount_L.stl
+印刷する部品 黒,モーター受け 右,1,右の車輪のモーターを留める,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/06_motor_mount_R.stl
+印刷する部品 黒,電池の引き出し,1,背面から電池を出し入れする,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/07_battery_drawer.stl
+印刷する部品 黒,転び止め,4,底の四隅に付け、傾きすぎを防ぐ,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/20_anti_tip_foot_x4.stl
+印刷する部品 黒,絵柄の板 木虫籠,3,茶屋街の格子。一の段の左右と二の段の後ろ,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/22_panel_kimusuko_x3.stl
+印刷する部品 黒,絵柄の板 後ろ,1,一の段の後ろ。線の差し口が開いている,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/22_panel_rear_x1.stl
+印刷する部品 黒,絵柄の板 亀甲,2,二の段の左右,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/22_panel_kikko_x2.stl
+印刷する部品 黒,絵柄の板 花,1,一の段の前。金の梅が付く,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/22_panel_flower_x1.stl
+印刷する部品 黒,OpenCR台,1,車輪を動かす基板を載せる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/23_opencr_tray.stl
+印刷する部品 黒,ラズパイ台,1,ラズベリーパイを載せる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/1_jubako_black/24_raspberry_pi_tray.stl
+印刷する部品 金,金縁,3,段の継ぎ目にはさむ金の線,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/05_gold_trim_x3.stl
+印刷する部品 金,引き出しの金具,1,引き出しの取っ手,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/08_drawer_pull.stl
+印刷する部品 金,隅金具,4,蓋の四隅のかざり,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/21_corner_fitting_x4.stl
+印刷する部品 金,絵柄の板 七宝,1,二の段の前,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/22_panel_shippo_x1.stl
+印刷する部品 金,梅 大,1,花の板に付ける,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/25_plum_large_x1.stl
+印刷する部品 金,梅 小,2,花の板に付ける,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/2_jubako_gold/25_plum_small_x2.stl
+印刷する部品 黒,首(台座),1,蓋に付き、提灯と支柱を支える,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/09_neck_base.stl
+印刷する部品 黒,押さえ輪,1,提灯の下の口をはさむ,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/10_clamp_ring.stl
+印刷する部品 黒,支柱 下,1,提灯の中の棒。灯りのテープを巻く,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/11_column_lower.stl
+印刷する部品 黒,支柱 上,1,提灯の中の棒。上の受けが掛かる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/12_column_upper.stl
+印刷する部品 黒,上の受け,1,提灯の上の口を掛けて、紙を張る,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/13_upper_catch.stl
+印刷する部品 黒,上輪,1,雪吊りの土台,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/14_upper_ring.stl
+印刷する部品 黒,LiDAR台,1,LDS-03をねじで留める,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/16_lidar_mount.stl
+印刷する部品 黒,継手とカメラ腕,1,支柱の上下をつなぎ、カメラを持つ,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/17_joint_camera_arm.stl
+印刷する部品 黒,目の輪,1,カメラのまわりの丸い枠。花弁を留める爪がある,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/18_eye_ring.stl
+印刷する部品 金,雪吊り,1,兼六園の雪吊りをかたどった頭,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/4_lantern_head_gold/15_yukitsuri_cone.stl
+印刷する部品 金,梅鉢の花弁,5,裏の柱で、目の輪にパチッと留まる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/4_lantern_head_gold/19_petal_x5.stl

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOM | 灯守 HIMORI</title>
+<meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html" aria-current=page>BOM</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<main>
+<h1>部品表(BOM)</h1><p class="lead">灯守 HIMORI を 1 台作るのに必要なもの全部と、買える場所です。頭脳には Raspberry Pi 4 を使っています。</p>
+<div class="note"><p>価格は 2026 年 12 月 31 日に商品ページか検索結果で見た税込の値段です。変わることがあります。Amazon の商品ページは開いて確かめられていないので、<strong>買う前に型番、長さ、在庫を見てください。</strong></p></div>
+<p>表計算ソフト用: <a href="../hardware/BOM.csv" download>BOM.csv</a></p>
+<h2 id="core">本体(TurtleBot3 Burger)</h2><p>2 行目からの 9 点は、TurtleBot3 Burger のセットに入っています。セットを買えば、単品で買う必要はありません。</p><div class="scroll"><table class="bom"><thead><tr><th>もの</th><th>数</th><th>補足</th><th>買える場所</th></tr></thead><tbody>
+<tr><td><strong>TurtleBot3 Burger RPi4 4GB(ACアダプター付き)</strong></td><td>1</td><td>品番 901-0118-501。LiDAR が LDS-03 の版かを、買う前に店へ確認する。94,875円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=352">ROBOTIS 日本</a><br><a href="https://en.robotis.com/shop_en/item.php?it_id=901-0118-201">ROBOTIS 海外</a></td></tr>
+<tr><td><strong>Raspberry Pi 4 Model B(4GB)</strong></td><td>セットに1</td><td>頭脳。ROS 2、カメラ、灯りを動かす。Pi 5 はカメラの端子が違うので、この設計には合わない</td><td><a href="https://www.switch-science.com/products/5680">スイッチサイエンス</a><br><a href="https://akizukidenshi.com/catalog/g/g116834/">秋月電子</a></td></tr>
+<tr><td><strong>OpenCR 1.0</strong></td><td>セットに1</td><td>モーターの制御と電源の基板。傾きセンサー(IMU)も載っている。33,000円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=155">ROBOTIS 日本</a><br><a href="https://en.robotis.com/shop_en/item.php?it_id=903-0257-000">ROBOTIS 海外</a></td></tr>
+<tr><td><strong>DYNAMIXEL XL430-W250-T</strong></td><td>セットに2</td><td>左右の車輪のモーター。1 個 4,070円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=40">ROBOTIS 日本</a><br><a href="https://en.robotis.com/shop_en/item.php?it_id=902-0135-000">ROBOTIS 海外</a></td></tr>
+<tr><td><strong>LiDAR LDS-03</strong></td><td>セットに1</td><td>周りの壁までの距離を測る。単品の国内ページは見つかっていない。旧型の LDS-02 は、この LiDAR 台に合わない</td><td><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/">仕様(公式)</a></td></tr>
+<tr><td><strong>USB2LDS(LiDAR の変換基板)</strong></td><td>セットに1</td><td>LiDAR をラズパイの USB につなぐ。LDS-03 用のものを使う。古い版は互換性がない</td><td><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/">仕様(公式)</a></td></tr>
+<tr><td><strong>電池 LB-012(11.1V 1800mAh)</strong></td><td>セットに1</td><td>引き出しの大きさをこの電池に合わせている。7,656円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=169">ROBOTIS 日本</a><br><a href="https://en.robotis.com/shop_en/item.php?it_id=903-0210-000">ROBOTIS 海外</a></td></tr>
+<tr><td><strong>車輪とタイヤ ISW-01</strong></td><td>セットに1組</td><td>2 個入り 1,122円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=9">ROBOTIS 日本</a></td></tr>
+<tr><td><strong>ボールキャスター A01</strong></td><td>セットに1</td><td>後ろの支え。363円</td><td><a href="https://e-shop.robotis.co.jp/product.php?id=7">ROBOTIS 日本</a></td></tr>
+<tr><td><strong>充電器(LBC-010 など)</strong></td><td>セットに1</td><td>LB-012 に対応した専用の充電器だけを使う</td><td><a href="https://e-shop.robotis.co.jp/list.php?c_id=119">充電器の一覧</a></td></tr>
+</tbody></table></div>
+<h2 id="module">センサー・灯り・音</h2><p>TurtleBot3 のセットとは別に用意します。</p><div class="scroll"><table class="bom"><thead><tr><th>もの</th><th>数</th><th>補足</th><th>買える場所</th></tr></thead><tbody>
+<tr><td><strong>Arducam IMX219 カメラ</strong></td><td>1</td><td>ロボットの目。25 × 24 mm の基板と、小さな標準レンズのもの</td><td><a href="https://www.amazon.co.jp/dp/B09V576TFN">Amazon</a></td></tr>
+<tr><td><strong>M5Stack SK6812 LEDテープ 50cm(A093)</strong></td><td>1</td><td>提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm</td><td><a href="https://www.switch-science.com/products/6914">スイッチサイエンス</a><br><a href="https://www.amazon.co.jp/dp/B0D77Z3RVN">Amazon</a></td></tr>
+<tr><td><strong>USB接続ミニマイク(ADA-3367)</strong></td><td>任意 1</td><td>声の聞き取り用。この型番での動作は未確認。1,265円</td><td><a href="https://www.switch-science.com/products/3151">スイッチサイエンス</a></td></tr>
+<tr><td><strong>USB接続ミニステレオスピーカー(ADA-3369)</strong></td><td>任意 1</td><td>鳴き声用の候補。84 × 43 × 32 mm。重箱の中の置き場所と動作は未確認</td><td><a href="https://www.switch-science.com/products/3152">スイッチサイエンス</a></td></tr>
+</tbody></table></div>
+<h2 id="wire">配線・ケーブル</h2><div class="scroll"><table class="bom"><thead><tr><th>もの</th><th>数</th><th>補足</th><th>買える場所</th></tr></thead><tbody>
+<tr><td><strong>カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔)</strong></td><td>1</td><td>カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない</td><td><a href="https://www.amazon.co.jp/dp/B00POUXQRU">Amazon</a><br><a href="https://www.amazon.co.jp/dp/B07SM6JTTM">Amazon 別の候補</a></td></tr>
+<tr><td><strong>Grove 4 ピン → メスのジャンパー線 20 cm</strong></td><td>1</td><td>LED テープとラズパイをつなぐ。5 本組のうち 1 本を使う</td><td><a href="https://www.amazon.co.jp/dp/B08KXQYJDH">Amazon</a></td></tr>
+<tr><td><strong>L 型 micro-USB 変換アダプタ</strong></td><td>1</td><td>OpenCR の後ろのすき間が 24 mm しかないため。データ通信に対応したもの。左右の向きは実物で確かめる</td><td><a href="https://www.elecom.co.jp/products/TB-MBFMBR01BK.html">エレコム</a></td></tr>
+<tr><td><strong>LiDAR の延長線</strong></td><td>必要なら 1</td><td>LiDAR から変換基板まで約 35 cm。付属の線の長さと端子を測ってから選ぶので、リンクは載せていない</td><td>—</td></tr>
+<tr><td><strong>microSD カード(32GB 以上)</strong></td><td>1</td><td>セットに無い場合だけ。容量は商品ページで確かめる</td><td><a href="https://akizukidenshi.com/catalog/g/g115181/">秋月電子</a></td></tr>
+<tr><td><strong>細い結束バンド、絶縁テープ</strong></td><td>少し</td><td>変換基板と LED テープの固定。幅 2.5 mm 前後</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="screw">ねじ</h2><p>長さは図面からの計算です。TurtleBot3 のセットに余りがあれば使えます。実物で確かめてから買ってください。</p><div class="scroll"><table class="bom"><thead><tr><th>もの</th><th>数</th><th>補足</th><th>買える場所</th></tr></thead><tbody>
+<tr><td><strong>M2.5 × 8 mm</strong></td><td>8</td><td>モーター XL430 用</td><td><a href="https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/">モノタロウで探す</a></td></tr>
+<tr><td><strong>M3 × 10 mm とナット</strong></td><td>各 4</td><td>ボールキャスター用</td><td><a href="https://www.monotaro.com/s/q-M3%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2010mm/">モノタロウで探す</a></td></tr>
+<tr><td><strong>M2 × 12 mm とナット</strong></td><td>各 4</td><td>カメラ用</td><td><a href="https://www.monotaro.com/s/q-M2%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%2012mm/">モノタロウで探す</a></td></tr>
+<tr><td><strong>M2 用スペーサ 5 mm(中空)</strong></td><td>4</td><td>カメラと腕の間に入れる</td><td><a href="https://www.monotaro.com/s/attr_f2-M2/q-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B5%E3%83%BC%205mm/">モノタロウで探す</a></td></tr>
+<tr><td><strong>M2.5 とナット</strong></td><td>各 4</td><td>LiDAR 用。長さは LiDAR の耳の厚みを測って決める</td><td><a href="https://www.monotaro.com/s/q-M2.5%20%E3%81%AA%E3%81%B9%E5%B0%8F%E3%81%AD%E3%81%98%208mm/">モノタロウで探す</a></td></tr>
+</tbody></table></div>
+<h2 id="mat">提灯と材料</h2><div class="scroll"><table class="bom"><thead><tr><th>もの</th><th>数</th><th>補足</th><th>買える場所</th></tr></thead><tbody>
+<tr><td><strong>紙の提灯</strong></td><td>1</td><td>横幅 185 mm、口の間隔 185 mm、口の内径は上 74 mm・下 52 mm。右の商品は近い大きさの候補で、口の寸法は未確認。合わないと口の部品が付かない</td><td><a href="https://www.amazon.co.jp/dp/B09SZ3YR3V">Amazon(20 cm の候補)</a></td></tr>
+<tr><td><strong>PLA マット 黒 1 kg</strong></td><td>1</td><td>黒と金を合わせて約 0.9 kg。Bambu Lab のマットの黒ではめ合いを確認した</td><td><a href="https://jp.store.bambulab.com/products/pla-matte-filament">Bambu Lab 日本</a></td></tr>
+<tr><td><strong>PLA 金 1 kg</strong></td><td>1</td><td>ゴールドの在庫は商品ページで確かめる</td><td><a href="https://jp.store.bambulab.com/products/pla-basic-filament">Bambu Lab 日本</a></td></tr>
+<tr><td><strong>薄い和紙かテープ</strong></td><td>少し</td><td>提灯の穴の角を裏から補強する</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="printed">印刷する部品</h2><p>合計 47 個と、最初に刷る試し 1 個です。すべて <a href="parts.html">部品のページ</a>から保存できます。</p><div class="scroll"><table class="bom"><thead><tr><th>部品</th><th>数</th><th>色</th><th>データ</th></tr></thead><tbody>
+<tr><td>はめ合いの試し</td><td>1</td><td>黒</td><td><a href="../hardware/stl/0_fit_test/00_fit_test.stl" download>00_fit_test.stl</a></td></tr>
+<tr><td>一の重</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/01_base_box.stl" download>01_base_box.stl</a></td></tr>
+<tr><td>共通段</td><td>2</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/02_common_tier_x2.stl" download>02_common_tier_x2.stl</a></td></tr>
+<tr><td>蓋</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/04_lid.stl" download>04_lid.stl</a></td></tr>
+<tr><td>モーター受け 左</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/06_motor_mount_L.stl" download>06_motor_mount_L.stl</a></td></tr>
+<tr><td>モーター受け 右</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/06_motor_mount_R.stl" download>06_motor_mount_R.stl</a></td></tr>
+<tr><td>電池の引き出し</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/07_battery_drawer.stl" download>07_battery_drawer.stl</a></td></tr>
+<tr><td>転び止め</td><td>4</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/20_anti_tip_foot_x4.stl" download>20_anti_tip_foot_x4.stl</a></td></tr>
+<tr><td>絵柄の板 木虫籠</td><td>3</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/22_panel_kimusuko_x3.stl" download>22_panel_kimusuko_x3.stl</a></td></tr>
+<tr><td>絵柄の板 後ろ</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/22_panel_rear_x1.stl" download>22_panel_rear_x1.stl</a></td></tr>
+<tr><td>絵柄の板 亀甲</td><td>2</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/22_panel_kikko_x2.stl" download>22_panel_kikko_x2.stl</a></td></tr>
+<tr><td>絵柄の板 花</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/22_panel_flower_x1.stl" download>22_panel_flower_x1.stl</a></td></tr>
+<tr><td>OpenCR台</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/23_opencr_tray.stl" download>23_opencr_tray.stl</a></td></tr>
+<tr><td>ラズパイ台</td><td>1</td><td>黒</td><td><a href="../hardware/stl/1_jubako_black/24_raspberry_pi_tray.stl" download>24_raspberry_pi_tray.stl</a></td></tr>
+<tr><td>金縁</td><td>3</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/05_gold_trim_x3.stl" download>05_gold_trim_x3.stl</a></td></tr>
+<tr><td>引き出しの金具</td><td>1</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/08_drawer_pull.stl" download>08_drawer_pull.stl</a></td></tr>
+<tr><td>隅金具</td><td>4</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/21_corner_fitting_x4.stl" download>21_corner_fitting_x4.stl</a></td></tr>
+<tr><td>絵柄の板 七宝</td><td>1</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/22_panel_shippo_x1.stl" download>22_panel_shippo_x1.stl</a></td></tr>
+<tr><td>梅 大</td><td>1</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/25_plum_large_x1.stl" download>25_plum_large_x1.stl</a></td></tr>
+<tr><td>梅 小</td><td>2</td><td>金</td><td><a href="../hardware/stl/2_jubako_gold/25_plum_small_x2.stl" download>25_plum_small_x2.stl</a></td></tr>
+<tr><td>首(台座)</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/09_neck_base.stl" download>09_neck_base.stl</a></td></tr>
+<tr><td>押さえ輪</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/10_clamp_ring.stl" download>10_clamp_ring.stl</a></td></tr>
+<tr><td>支柱 下</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/11_column_lower.stl" download>11_column_lower.stl</a></td></tr>
+<tr><td>支柱 上</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/12_column_upper.stl" download>12_column_upper.stl</a></td></tr>
+<tr><td>上の受け</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/13_upper_catch.stl" download>13_upper_catch.stl</a></td></tr>
+<tr><td>上輪</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/14_upper_ring.stl" download>14_upper_ring.stl</a></td></tr>
+<tr><td>LiDAR台</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/16_lidar_mount.stl" download>16_lidar_mount.stl</a></td></tr>
+<tr><td>継手とカメラ腕</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/17_joint_camera_arm.stl" download>17_joint_camera_arm.stl</a></td></tr>
+<tr><td>目の輪</td><td>1</td><td>黒</td><td><a href="../hardware/stl/3_lantern_head_black/18_eye_ring.stl" download>18_eye_ring.stl</a></td></tr>
+<tr><td>雪吊り</td><td>1</td><td>金</td><td><a href="../hardware/stl/4_lantern_head_gold/15_yukitsuri_cone.stl" download>15_yukitsuri_cone.stl</a></td></tr>
+<tr><td>梅鉢の花弁</td><td>5</td><td>金</td><td><a href="../hardware/stl/4_lantern_head_gold/19_petal_x5.stl" download>19_petal_x5.stl</a></td></tr></tbody></table></div>
+</main>
+<footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>
+</body></html>
