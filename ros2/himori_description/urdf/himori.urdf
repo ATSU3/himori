@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
-<!-- himori.urdf.xacro から作ったもの。直すときは xacro のほうを直す -->
+<!-- 自動生成。直すときは *.xacro を直し、python3 tools/build_urdf.py を実行する -->
 <robot name="himori">
+  <!-- 左右の車輪の間隔 -->
   <material name="urushi">
     <color rgba="0.07 0.07 0.08 1"/>
   </material>
@@ -23,7 +24,7 @@
   <joint name="base_joint" type="fixed">
     <parent link="base_footprint"/>
     <child link="base_link"/>
-    <origin xyz="0 0 0.010"/>
+    <origin xyz="0 0 0.01"/>
   </joint>
   <link name="base_link">
     <visual>
@@ -54,7 +55,7 @@
       </geometry>
     </collision>
     <collision>
-      <origin xyz="-0.032 0 0.1455"/>
+      <origin xyz="-0.032 0 0.14550000000000002"/>
       <geometry>
         <cylinder length="0.017" radius="0.052"/>
       </geometry>

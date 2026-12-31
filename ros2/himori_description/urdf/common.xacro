@@ -6,7 +6,18 @@
   <xacro:property name="scan_z" value="0.4089"/>   <!-- LDS-03 の走査面 (COIN-D4A 外形図: 底から 26.9 mm) -->
   <xacro:property name="scan_yaw" value="0.0"/>    <!-- 前の壁が /scan の 0 rad に出ないときに直す -->
   <xacro:property name="cam_x" value="0.0635"/>
-  <xacro:property name="cam_z" value="0.2486"/>
+
+  <!-- 形の寸法 (m)。base_link は床から base_z の高さ。CAD を直したらここも直す -->
+  <xacro:property name="base_z" value="0.010"/>
+  <xacro:property name="body_x" value="-0.032"/>       <!-- 車軸から重箱と提灯の中心まで -->
+  <xacro:property name="body_w" value="0.139"/>        <!-- 重箱の幅と奥行き -->
+  <xacro:property name="body_h" value="0.137"/>        <!-- 重箱の高さ -->
+  <xacro:property name="lantern_z" value="0.2486"/>    <!-- 提灯の一番太い所 = 目の高さ -->
+  <xacro:property name="lantern_r" value="0.0925"/>
+  <xacro:property name="cam_z" value="${lantern_z}"/>
+  <xacro:property name="wheel_r" value="0.033"/>
+  <xacro:property name="wheel_w" value="0.018"/>
+  <xacro:property name="wheel_sep" value="0.160"/>     <!-- 左右の車輪の間隔 -->
 
   <!-- 質量と重心は CAD からの見積り (実物では未計測) -->
   <xacro:property name="BASE_M" value="1.0863"/><xacro:property name="BASE_X" value="-0.0324"/><xacro:property name="BASE_Z" value="0.0637"/>

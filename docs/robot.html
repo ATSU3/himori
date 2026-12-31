@@ -13,7 +13,11 @@
 <tr><td>base_link</td><td>0, 0, 0.010</td><td>重箱。車軸の中心の真下</td></tr><tr><td>wheel_left_link / wheel_right_link</td><td>0, ±0.080, 0.033</td><td>半径 33 mm、輪距 160 mm</td></tr><tr><td>base_scan</td><td>−0.032, 0, 0.419</td><td>LDS-03 の走査面</td></tr><tr><td>camera_optical_frame</td><td>0.0635, 0, 0.259</td><td>カメラ。z が前</td></tr><tr><td>imu_link</td><td>−0.032, 0, 0.072</td><td>OpenCR の IMU</td></tr></tbody></table></div>
 <p>車輪とキャスターの位置は TurtleBot3 Burger に合わせてあるので、OpenCR は純正のファームウェアを使えます。質量と重心は CAD からの見積りです。</p>
 <p>車輪、基板、電池の形は、市販品の外形寸法に合わせて描いた簡単なものです。メーカーの CAD データは含みません。</p>
-<h2>xacro から書き出す</h2><pre><code>xacro ros2/himori_description/urdf/himori.urdf.xacro &gt; himori.urdf
+<h2>寸法を変える</h2><p>寸法と質量は <code>common.xacro</code> の 1 か所にまとめてあります。車輪の間隔、LiDAR やカメラの高さなどは、ここを直せば全体に反映されます。<code>himori.urdf</code> は自動で作るファイルなので、手では直しません。</p>
+<pre><code>pip install xacro
+python3 tools/build_urdf.py          # himori.urdf を書き出す
+python3 tools/build_urdf.py --check  # xacro とのずれを調べる</code></pre><p>この道具は、ROS 2 が入っていないパソコンでも動きます。3D の形 (STL) は変わらないので、形を変えたときはメッシュも作り直してください。</p>
+<h2>ROS 2 で xacro から書き出す</h2><pre><code>xacro ros2/himori_description/urdf/himori.urdf.xacro &gt; himori.urdf
 xacro ros2/himori_description/urdf/himori.urdf.xacro sim:=true &gt; himori_sim.urdf</code></pre>
 <p>先に <code>colcon build</code> と <code>source install/setup.bash</code> を済ませてください。</p>
 <script type="module">

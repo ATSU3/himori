@@ -7,29 +7,29 @@
   <xacro:include filename="$(find himori_description)/urdf/common.xacro"/>
 
   <link name="base_footprint"/>
-  <joint name="base_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0.010"/></joint>
+  <joint name="base_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 ${base_z}"/></joint>
   <link name="base_link">
     <xacro:vis mesh="body_black" mat="urushi"/><xacro:vis mesh="body_gold" mat="gold"/><xacro:vis mesh="electronics" mat="parts"/>
-    <collision><origin xyz="-0.032 0 0.0685"/><geometry><box size="0.139 0.139 0.137"/></geometry></collision>
-    <collision><origin xyz="-0.032 0 0.1455"/><geometry><cylinder radius="0.052" length="0.017"/></geometry></collision>
+    <collision><origin xyz="${body_x} 0 ${body_h/2}"/><geometry><box size="${body_w} ${body_w} ${body_h}"/></geometry></collision>
+    <collision><origin xyz="${body_x} 0 ${body_h+0.0085}"/><geometry><cylinder radius="0.052" length="0.017"/></geometry></collision>
     <!-- 転び止め4本: 床から 4.5 mm -->
     <xacro:macro name="foot" params="x y"><collision><origin xyz="${x} ${y} -0.0029"/><geometry><cylinder radius="0.0055" length="0.0052"/></geometry></collision></xacro:macro>
     <xacro:foot x="0.029" y="0.047"/><xacro:foot x="0.029" y="-0.047"/><xacro:foot x="-0.093" y="0.047"/><xacro:foot x="-0.093" y="-0.047"/>
-    <xacro:box_inertia m="${BASE_M}" x="0.139" y="0.139" z="0.16" xyz="${BASE_X} 0 ${BASE_Z}"/>
+    <xacro:box_inertia m="${BASE_M}" x="${body_w}" y="${body_w}" z="0.16" xyz="${BASE_X} 0 ${BASE_Z}"/>
   </link>
 
-  <joint name="chochin_joint" type="fixed"><parent link="base_link"/><child link="chochin_link"/><origin xyz="-0.032 0 0.2486"/></joint>
+  <joint name="chochin_joint" type="fixed"><parent link="base_link"/><child link="chochin_link"/><origin xyz="${body_x} 0 ${lantern_z}"/></joint>
   <link name="chochin_link">
-    <xacro:vis mesh="chochin" mat="washi" xyz="0.032 0 -0.2486"/><xacro:vis mesh="led" mat="akari" xyz="0.032 0 -0.2486"/>
-    <collision><geometry><sphere radius="0.0925"/></geometry></collision>
-    <xacro:box_inertia m="${HEAD_M}" x="0.12" y="0.10" z="0.21" xyz="${HEAD_X+0.032} 0 ${HEAD_Z-0.2486}"/>
+    <xacro:vis mesh="chochin" mat="washi" xyz="${-body_x} 0 ${-lantern_z}"/><xacro:vis mesh="led" mat="akari" xyz="${-body_x} 0 ${-lantern_z}"/>
+    <collision><geometry><sphere radius="${lantern_r}"/></geometry></collision>
+    <xacro:box_inertia m="${HEAD_M}" x="0.12" y="0.10" z="0.21" xyz="${HEAD_X-body_x} 0 ${HEAD_Z-lantern_z}"/>
   </link>
 
   <xacro:macro name="wheel" params="side s">
-    <joint name="wheel_${side}_joint" type="continuous"><parent link="base_link"/><child link="wheel_${side}_link"/><origin xyz="0 ${s*0.080} 0.023" rpy="${-pi/2} 0 0"/><axis xyz="0 0 1"/></joint>
+    <joint name="wheel_${side}_joint" type="continuous"><parent link="base_link"/><child link="wheel_${side}_link"/><origin xyz="0 ${s*wheel_sep/2} ${wheel_r-base_z}" rpy="${-pi/2} 0 0"/><axis xyz="0 0 1"/></joint>
     <link name="wheel_${side}_link">
       <xacro:vis mesh="wheel_${side}" mat="rubber" rpy="${pi/2} 0 0"/>
-      <collision><geometry><cylinder radius="0.033" length="0.018"/></geometry></collision>
+      <collision><geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry></collision>
       <inertial><mass value="0.0285"/><inertia ixx="1.12e-05" ixy="0" ixz="0" iyy="1.12e-05" iyz="0" izz="2.07e-05"/></inertial>
     </link>
   </xacro:macro>
@@ -41,9 +41,9 @@
     <inertial><mass value="0.014"/><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/></inertial>
   </link>
 
-  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="-0.032 0 0.062"/></joint><link name="imu_link"/>
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="${body_x} 0 0.062"/></joint><link name="imu_link"/>
 
-  <joint name="scan_joint" type="fixed"><parent link="base_link"/><child link="base_scan"/><origin xyz="-0.032 0 ${scan_z}" rpy="0 0 ${scan_yaw}"/></joint>
+  <joint name="scan_joint" type="fixed"><parent link="base_link"/><child link="base_scan"/><origin xyz="${body_x} 0 ${scan_z}" rpy="0 0 ${scan_yaw}"/></joint>
   <link name="base_scan">
     <xacro:vis mesh="lidar" mat="parts" xyz="0 0 -0.0269"/>
     <collision><origin xyz="0 0 -0.0099"/><geometry><cylinder radius="0.0275" length="0.034"/></geometry></collision>
