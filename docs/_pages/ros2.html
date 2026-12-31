@@ -17,5 +17,9 @@ ros2 launch himori_bringup robot.launch.py</code></pre>
 <div class="scroll"><table><thead><tr><th>トピック</th><th>中身</th></tr></thead><tbody><tr><td>/cmd_vel</td><td>動きの指示(TwistStamped)</td></tr><tr><td>/scan</td><td>LiDAR</td></tr><tr><td>/odom、/imu、/joint_states</td><td>車輪と姿勢</td></tr><tr><td>/camera/image_raw</td><td>カメラ</td></tr><tr><td>/akari/mode、/akari/color</td><td>灯りの指示</td></tr></tbody></table></div>
 <h2>灯り</h2><p>起動すると、ろうそくのように揺らいで点きます。電池が 11.0 V を下回ると、赤くゆっくり点滅します。</p><pre><code>ros2 topic pub --once /akari/mode std_msgs/msg/String "{data: call}"</code></pre>
 <p>モードは <code>off</code>(消す)、<code>steady</code>(一定)、<code>candle</code>(ろうそく)、<code>call</code>(呼ばれた返事)の 4 つです。</p>
+<h2 id="remote">遠くから見る・動かす(Tailscale)</h2>
+<p>この作例の Raspberry Pi 4 には <a href="https://tailscale.com/">Tailscale</a> を入れています。自分の機器だけの安全な通り道ができ、ルーターに穴を開けずに、家の外のスマホや PC からロボットへ届きます。</p>
+<ol class="steps"><li><a href="https://tailscale.com/docs/install/linux">公式の手順</a>で Raspberry Pi に入れる。</li><li>次を実行し、出てきた URL を開いて許可する。<pre><code>sudo tailscale up --hostname=himori-1</code></pre></li><li>スマホ、PC、Home Assistant にも入れ、同じアカウントでログインする。</li><li>Tailscale の管理画面で、ロボットの「Disable key expiry」を選ぶ。選ばないと、期限が来たときにつながらなくなる。</li></ol>
+<ul><li>つながりは <code>tailscale status</code> で確かめます。</li><li>ROS 2 の通信は、そのままでは Tailscale を通りません。遠くからの操作には MQTT や Zenoh を使います。</li><li>通信が切れたら車輪が止まる作りにして、見える所に人がいるときだけ動かしてください。</li></ul>
 <h2>検査</h2><pre><code>bash src/himori/ros2/test/sim_test.sh    # 走行、停止、旋回、センサ
 bash src/himori/ros2/test/nav_test.sh    # 地図作りと自律移動</code></pre>
