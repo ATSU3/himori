@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""提灯の灯り。SK6812 RGBW の LED テープをラズパイの SPI (GPIO10) で光らせる。
+"""提灯の灯り。SK6812 の LED テープ (3 色の RGB か, 電球色つき 4 色の RGBW) をラズパイの SPI (GPIO10) で光らせる。
   購読: /akari/mode (std_msgs/String: off steady candle call), /akari/color (std_msgs/ColorRGBA, a=電球色), /battery_state
   発行: /akari/state (std_msgs/ColorRGBA, 電流制限をかけた後の平均色)
 SPI が無い PC では光らせずに /akari/state だけを出す。"""
@@ -14,17 +14,23 @@ from std_msgs.msg import ColorRGBA, String
 
 MODES = ('off', 'steady', 'candle', 'call')
 RATE = 30.0
+WARM = (1.0, 0.42, 0.08)                                  # 3 色のテープで混ぜて作る電球色
 
 
 def encode(pixels):
-    """(r, g, b, w) 0-255 -> SPI のバイト列。3.2 MHz で 1 ビットを 4 ビットに広げる (0=1000, 1=1100)。送る順は GRBW。"""
+    """(r, g, b) か (r, g, b, w) 0-255 -> SPI のバイト列。3.2 MHz で 1 ビットを 4 ビットに広げる (0=1000, 1=1100)。送る順は GRB(W)。"""
     out = bytearray(4)                                    # 頭の 0: 信号線を確実に低くする
-    for r, g, b, w in pixels:
-        for v in (g, r, b, w):
+    for r, g, b, *w in pixels:
+        for v in (g, r, b, *w):
             for i in (6, 4, 2, 0):
                 q = (v >> i) & 3
                 out.append((0xC0 if q & 2 else 0x80) | (0x0C if q & 1 else 0x08))
     return bytes(out + bytearray(40))                     # 80 us 以上の休みで確定
+
+
+def to_rgb(p):
+    """電球色 (w) を赤・緑・青に混ぜて, 3 色のテープ用にする。"""
+    return tuple(min(255, int(v + p[3] * k)) for v, k in zip(p[:3], WARM))
 
 
 def limit(pixels, ma, amps):
@@ -38,10 +44,11 @@ class Akari(Node):
     def __init__(self):
         super().__init__('akari')
         p = lambda n, d: self.declare_parameter(n, d).value
-        self.n = p('num_leds', 20)
+        self.n = p('num_leds', 10)
+        self.rgbw = p('rgbw', False)
         self.mode = p('mode', 'candle')
         self.bright = min(1.0, max(0.0, p('brightness', 0.6)))
-        self.amps, self.ma, self.low_v = p('max_current', 0.8), p('ma_per_channel', 20.0), p('low_voltage', 11.0)
+        self.amps, self.ma, self.low_v = p('max_current', 0.2), p('ma_per_channel', 20.0), p('low_voltage', 11.0)
         if self.mode not in MODES:
             self.get_logger().warning(f'知らないモード {self.mode}。candle にします')
             self.mode = 'candle'
@@ -103,18 +110,22 @@ class Akari(Node):
         for i in range(self.n):
             k = self.bright * self.level * gain[0 if i < h else 1]
             px.append(tuple(int(255 * k * v) for v in c))
-        return limit(px, self.ma, self.amps)
+        wire = px if self.rgbw else [to_rgb(q) for q in px]
+        want = sum(map(sum, wire))
+        wire, amps = limit(wire, self.ma, self.amps)
+        k = min(1.0, amps * 255000.0 / self.ma / want) if want else 1.0
+        return [tuple(v * k for v in q) for q in px], wire                       # 表示用の色, テープへ送る値
 
     def tick(self):
-        px, _ = self.frame()
+        px, wire = self.frame()
         if self.spi:
-            self.spi.xfer2(list(encode(px)))
+            self.spi.xfer2(list(encode(wire)))
         a = [sum(p[k] for p in px) / 255.0 / max(1, self.n) for k in range(4)]
         self.pub.publish(ColorRGBA(r=a[0], g=a[1], b=a[2], a=a[3]))
 
     def off(self):
         if self.spi:
-            self.spi.xfer2(list(encode([(0, 0, 0, 0)] * self.n)))
+            self.spi.xfer2(list(encode([(0,) * (4 if self.rgbw else 3)] * self.n)))
             self.spi.close()
 
 

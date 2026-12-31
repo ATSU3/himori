@@ -1,8 +1,9 @@
 akari:
   ros__parameters:
-    num_leds: 20            # 支柱の下 10 + 上 10 (60 個/m を 2 周ずつ)。巻いたあと実際の数に直す
+    num_leds: 10            # 支柱 下に 2 周 (60 個/m)。巻いたあと実際の数に直す
+    rgbw: false             # false: 3 色の RGB テープ (M5Stack A093 など)。true: 電球色つきの SK6812 RGBW
     spi_device: "/dev/spidev0.0"   # GPIO10 (19 番ピン) から出る
     brightness: 0.6         # 0-1
-    max_current: 0.8        # A。5V はラズパイと共用なので, これを超えないよう全体を暗くする
+    max_current: 0.2        # A。5V はラズパイの 2 番ピンから取るので, 超えそうなら全体を暗くする
     ma_per_channel: 20.0    # 1 色を最大にしたときの電流 (見積り)
     low_voltage: 11.0       # 電池がこれを下回ると赤くゆっくり点滅 (0 で無効)

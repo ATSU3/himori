@@ -26,6 +26,13 @@ The model is in [`himori.urdf.xacro`](ros2/himori_description/urdf/himori.urdf.x
 
 The full [documentation site](https://atsu3.github.io/himori/) is in Japanese and includes a 3D viewer.
 
+## Wiring notes
+Disconnect the battery first. Lengths are estimates from CAD, and the LED wiring has not been tested on hardware yet.
+
+- **LED:** cut a 5 V SK6812 strip (e.g. M5Stack A093) to 10 LEDs on the connector side. Use a Grove 4-pin to female jumper cable: 5V to pin 2, GND to pin 9, data to pin 19 (GPIO10). Trace the wires from the strip's printed labels, not by colour. ([diagram](docs/images/guide/led_connect.svg), [pins](docs/images/guide/led_pins.svg))
+- **Camera cable:** the route is about 33 cm, so use a 50 cm, 15-pin to 15-pin FFC. The usual 15 cm cable is too short. ([diagram](docs/images/guide/camera_cable.svg))
+- **LiDAR USB board:** strap it, insulated, to the shelf behind the Raspberry Pi. ([diagram](docs/images/guide/lidar_board.svg))
+
 ## Safety
 Use LED lighting only: the lantern is made of paper. The LiDAR sits about 42 cm above the floor and cannot see low obstacles.
 

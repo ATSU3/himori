@@ -47,7 +47,7 @@
 | <img src="../docs/images/parts/09_neck_base.png" width="110" alt="首(台座)"> | **首(台座)**<br>蓋に付き、提灯と支柱を支える | Neck base | 1 | 104 × 104 × 17 | [09_neck_base.stl](stl/3_lantern_head_black/09_neck_base.stl) |
 | <img src="../docs/images/parts/10_clamp_ring.png" width="110" alt="押さえ輪"> | **押さえ輪**<br>提灯の下の口をはさむ | Lantern clamp ring | 1 | 62 × 62 × 16 | [10_clamp_ring.stl](stl/3_lantern_head_black/10_clamp_ring.stl) |
 | <img src="../docs/images/parts/11_column_lower.png" width="110" alt="支柱 下"> | **支柱 下**<br>提灯の中の棒。灯りのテープを巻く | Column, lower | 1 | 28 × 28 × 104 | [11_column_lower.stl](stl/3_lantern_head_black/11_column_lower.stl) |
-| <img src="../docs/images/parts/12_column_upper.png" width="110" alt="支柱 上"> | **支柱 上**<br>提灯の中の棒。灯りのテープを巻く | Column, upper | 1 | 28 × 28 × 140 | [12_column_upper.stl](stl/3_lantern_head_black/12_column_upper.stl) |
+| <img src="../docs/images/parts/12_column_upper.png" width="110" alt="支柱 上"> | **支柱 上**<br>提灯の中の棒。上の受けが掛かる | Column, upper | 1 | 28 × 28 × 140 | [12_column_upper.stl](stl/3_lantern_head_black/12_column_upper.stl) |
 | <img src="../docs/images/parts/13_upper_catch.png" width="110" alt="上の受け"> | **上の受け**<br>提灯の上の口を掛けて、紙を張る | Upper lantern catch | 1 | 82 × 54 × 16 | [13_upper_catch.stl](stl/3_lantern_head_black/13_upper_catch.stl) |
 | <img src="../docs/images/parts/14_upper_ring.png" width="110" alt="上輪"> | **上輪**<br>雪吊りの土台 | Upper ring | 1 | 90 × 90 × 11 | [14_upper_ring.stl](stl/3_lantern_head_black/14_upper_ring.stl) |
 | <img src="../docs/images/parts/16_lidar_mount.png" width="110" alt="LiDAR台"> | **LiDAR台**<br>LDS-03をねじで留める | LiDAR mount (LDS-03) | 1 | 66 × 66 × 10 | [16_lidar_mount.stl](stl/3_lantern_head_black/16_lidar_mount.stl) |

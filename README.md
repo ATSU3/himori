@@ -19,7 +19,35 @@
 | 部品を印刷する | [はめ合いの試し](hardware/stl/0_fit_test/00_fit_test.stl)を先に印刷し、[印刷のページ](https://atsu3.github.io/himori/docs/print.html)へ |
 | 部品を選ぶ | [hardware/](hardware/README.md) に絵つきの一覧 |
 | 組み立てる | [組み立てのページ](https://atsu3.github.io/himori/docs/assembly.html) |
+| 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
+
+## 作る前に知っておくこと
+詳しい手順は [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) にあります。**つなぐ前に電池を外してください。** 長さは図面からの見積りで、灯りの配線は実物では未確認です。
+
+### LED の灯り
+5V の LED テープ(M5Stack SK6812 など)を、Grove 4 ピン → メスのジャンパー線でラズパイに直接つなぎます。はんだ付けは要りません。
+
+<p align="center"><img src="docs/images/guide/led_connect.svg" width="80%" alt="コネクタ側の LED 10 個を残して切り、ジャンパー線で 5V を 2 番、GND を 9 番、信号を 19 番のピンへ"></p>
+
+線の色ではなく、テープの「5V・GND・DIN」の文字からたどってください。5V を隣のピンに挿すと、ラズパイが壊れるおそれがあります。
+
+<p align="center"><img src="docs/images/guide/led_pins.svg" width="80%" alt="ラズパイのピンの位置"></p>
+<p align="center"><img src="docs/images/guide/led_wrap.svg" width="80%" alt="支柱 下にテープを 2 周巻き、線を横の穴から中へ通す"></p>
+
+### カメラのケーブルは 50 cm
+付属に多い 15 cm では届きません。ラズパイ 4 用の、両端とも 15 ピンのものを使います。
+
+<p align="center"><img src="docs/images/guide/camera_cable.svg" width="80%" alt="カメラからラズパイまで約 33 cm なので、50 cm のケーブルを使う"></p>
+
+### そのほかの注意
+| 注意 | 理由 |
+|---|---|
+| 低い物を片付けてから走らせる | LiDAR は高さ約 42 cm にあり、[座卓・座布団・敷居が見えない](docs/images/guide/lidar_blind.svg) |
+| 灯りは LED だけにする | 提灯は紙なので、火や白熱電球は使えない |
+| LiDAR の変換基板は絶縁して留める | [後ろ側の棚](docs/images/guide/lidar_board.svg)に置く。USB のプラグは短いものか L 字型 |
+| 最初は車輪を浮かせて試す | 重心が高め。急停止と坂を避ける |
+| 重い処理をするならラズパイを冷やす | 重箱の中は熱がこもりやすい |
 
 ## 構成
 ```

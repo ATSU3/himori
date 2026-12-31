@@ -1,0 +1,39 @@
+<h1>配線と注意点</h1><p class="lead">LED の灯り、カメラ、LiDAR のつなぎ方と、買う前や動かす前に知っておきたいことをまとめています。</p>
+<div class="note"><p><strong>つなぐ前に電池を外してください。</strong>寸法と長さは図面からの見積りです。この配線で灯りを点けた確認は、まだできていません。</p></div>
+<h2 id="led">LED の灯りを付ける</h2>
+<p>5V の LED テープを、ジャンパー線でラズパイに直接つなぎます。はんだ付けは要りません。LED 10 個と短い線で使うので、コンデンサと抵抗も省いています。</p>
+<div class="scroll"><table><thead><tr><th>使うもの</th><th>数</th><th>選び方</th></tr></thead><tbody>
+<tr><td>M5Stack SK6812 LED テープ(A093 は 50 cm、A093-B は 100 cm)</td><td>1</td><td>5V、60 個/m、幅 10 mm、コネクタ付き。使うのは約 17.5 cm</td></tr>
+<tr><td>Grove 4 ピン → メスのジャンパー線、20 cm</td><td>1</td><td>ラズパイのピンは棒の形なので、必ず「メス」。両端とも Grove の線は挿さらない</td></tr></tbody></table></div>
+<h3>1. 切って、つなぐ</h3>
+<figure class="fig"><img src="images/guide/led_connect.svg" width="800" height="434" alt="コネクタ側の LED 10 個を残してテープを切り、ジャンパー線のコネクタを差し込む。ばらばらの側は 5V を 2 番、GND を 9 番、信号を 19 番のピンへ"></figure>
+<p>線の色だけで決めないでください。テープ側は赤が 5V、白が GND、緑が信号ですが、ジャンパー線の色の決まりは違います。コネクタの同じ位置の線をたどって確かめます。余った 1 本は、先をテープで巻いておきます。</p>
+<h3>2. 「支柱 下」に巻く</h3>
+<figure class="fig"><img src="images/guide/led_wrap.svg" width="800" height="494" alt="支柱 下にテープを 2 周巻き、ジャンパー線のばらばらの側を横の穴から支柱の中へ通す"></figure>
+<p>横の穴は直径 7 mm で、コネクタは通らない見込みです。ばらばらの側を 1 本ずつ通してください。</p>
+<h3>3. ラズパイに挿す</h3>
+<figure class="fig"><img src="images/guide/led_pins.svg" width="800" height="512" alt="USB の口を右にしたとき、2 番は外側の列の左端、9 番は内側の列の左から 5 番目、19 番は内側の列の左から 10 番目"></figure>
+<p>GND、信号、5V の順に挿します。<strong>5V を隣のピンに挿すと、ラズパイが壊れるおそれがあります。</strong>電源を入れる前に、もう一度ピンを数えてください。</p>
+<h3>4. 光らせる</h3>
+<p>ラズパイの <code>/boot/firmware/config.txt</code> に <code>dtparam=spi=on</code> を入れて再起動します。灯りは「<a href="ros2.html">ROS 2</a>」の手順で起動すると点きます。設定は <a href="{{REPO}}/blob/main/ros2/himori_bringup/config/akari.yaml">akari.yaml</a> にあります。</p>
+<div class="scroll"><table><thead><tr><th>困ったとき</th><th>確かめること</th></tr></thead><tbody>
+<tr><td>光らない</td><td>テープの向き。信号は DIN と書かれた側から入れる。SPI の設定と、<code>/dev/spidev0.0</code> を開く権限も見る</td></tr>
+<tr><td>ちらつく、色がおかしい</td><td>ラズパイの信号は 3.3V で、5V のテープには低め。線を短くする。だめなら 74AHCT125 で 5V に変える</td></tr>
+<tr><td>赤くゆっくり点滅する</td><td>故障ではなく、電池が 11.0V を下回った合図</td></tr>
+<tr><td>LED を増やしたい</td><td>上限の 0.2A の中で全体が暗くなる。20 個以上にするなら 5V を OpenCR から取り、1000 µF のコンデンサを足す</td></tr>
+<tr><td>電球色の RGBW テープを使いたい</td><td><code>akari.yaml</code> の <code>rgbw</code> を <code>true</code> にする。12V 用のテープは使えない</td></tr></tbody></table></div>
+<h2 id="camera">カメラのケーブルは 50 cm</h2>
+<figure class="fig"><img src="images/guide/camera_cable.svg" width="800" height="524" alt="カメラからラズパイまで約 33 cm。15 cm と 30 cm では足りず、50 cm を使う"></figure>
+<ul><li>IMX219 カメラに付属するケーブルは 15 cm のことが多く、そのままでは届きません。</li><li>ラズパイ 4 では「CAMERA」の端子に挿します。形の似た「DISPLAY」の端子と間違えないでください。</li><li>カメラは 25 × 24 mm の基板で、小さな標準レンズのものに合わせています。大きな筒形のレンズは「目の輪」に収まりません。</li><li>平たいケーブルは、強く折り曲げないでください。</li></ul>
+<h2 id="lidar">LiDAR の変換基板と USB</h2>
+<figure class="fig"><img src="images/guide/lidar_board.svg" width="800" height="462" alt="LiDAR の変換基板は、ラズパイの段の後ろ側の棚に結束バンドで留める"></figure>
+<p>ラズパイの USB は 4 口です。LiDAR と OpenCR で 2 口を使い、残りは 2 口です。灯りとカメラは USB を使いません。4 口の合計で使える電気は約 1.2A なので、電気を多く使う機器を足すときは注意してください。</p>
+<h2 id="care">動かす前に</h2>
+<figure class="fig"><img src="images/guide/lidar_blind.svg" width="800" height="434" alt="LiDAR は高さ約 42 cm にあり、座卓、座布団、敷居は見えない"></figure>
+<ul><li><strong>低い物をよけられません。</strong>座卓や座布団は先に片付け、段差のない場所で動かしてください。</li>
+<li><strong>火を使わないでください。</strong>提灯は紙です。灯りは LED だけにし、ろうそくや白熱電球は使いません。</li>
+<li><strong>最初は車輪を浮かせて試します。</strong>すぐ電源を切れるようにして、低い速さから始めてください。</li>
+<li><strong>重心が高めです。</strong>計算では高さ 119 mm にあります。急に止めたり、坂で動かしたりしないでください。</li>
+<li><strong>熱がこもります。</strong>画像認識のような重い処理を続けるなら、ラズパイに放熱板やファンを付け、温度を見てください。</li>
+<li><strong>電池を付けたまま放置しないでください。</strong>充電は専用の充電器で、そばにいるときに行います。</li>
+<li><strong>持つときは一の重を下から。</strong>提灯や頭を持って運ばないでください。</li></ul>

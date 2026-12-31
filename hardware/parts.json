@@ -26,7 +26,7 @@
   {"id": "09_neck_base", "ja": "首(台座)", "note": "蓋に付き、提灯と支柱を支える", "en": "Neck base", "qty": 1, "size": [104, 104, 17]},
   {"id": "10_clamp_ring", "ja": "押さえ輪", "note": "提灯の下の口をはさむ", "en": "Lantern clamp ring", "qty": 1, "size": [62, 62, 16]},
   {"id": "11_column_lower", "ja": "支柱 下", "note": "提灯の中の棒。灯りのテープを巻く", "en": "Column, lower", "qty": 1, "size": [28, 28, 104]},
-  {"id": "12_column_upper", "ja": "支柱 上", "note": "提灯の中の棒。灯りのテープを巻く", "en": "Column, upper", "qty": 1, "size": [28, 28, 140]},
+  {"id": "12_column_upper", "ja": "支柱 上", "note": "提灯の中の棒。上の受けが掛かる", "en": "Column, upper", "qty": 1, "size": [28, 28, 140]},
   {"id": "13_upper_catch", "ja": "上の受け", "note": "提灯の上の口を掛けて、紙を張る", "en": "Upper lantern catch", "qty": 1, "size": [82, 54, 16]},
   {"id": "14_upper_ring", "ja": "上輪", "note": "雪吊りの土台", "en": "Upper ring", "qty": 1, "size": [90, 90, 11]},
   {"id": "16_lidar_mount", "ja": "LiDAR台", "note": "LDS-03をねじで留める", "en": "LiDAR mount (LDS-03)", "qty": 1, "size": [66, 66, 10]},

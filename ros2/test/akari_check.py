@@ -11,7 +11,8 @@ def chk(n, ok, v=''):
 def dec(b):
     bits = ''.join(f'{x:08b}' for x in b[4:-40]); s = ''.join({'1000': '0', '1100': '1'}[bits[i:i+4]] for i in range(0, len(bits), 4)); return [int(s[i:i+8], 2) for i in range(0, len(s), 8)]
 chk('信号 GRBW の往復', dec(A.encode([(1, 2, 3, 4), (255, 0, 170, 85)])) == [2, 1, 3, 4, 0, 255, 170, 85])
-px, a = A.limit([(255,)*4]*20, 20.0, 0.8); chk('全色最大でも 0.8A 以下', a <= 0.8001 and sum(map(sum, px))/255*.02 <= 0.8, f'{a:.2f}A'); chk('消灯時に割り算で落ちない', A.limit([(0,)*4]*20, 20., .8)[1] == 0)
+chk('信号 GRB の往復', dec(A.encode([(1, 2, 3), (255, 0, 170)])) == [2, 1, 3, 0, 255, 170]); chk('電球色を 3 色に混ぜる', A.to_rgb((0, 0, 0, 255)) == (255, 107, 20) and A.to_rgb((255, 0, 9, 0)) == (255, 0, 9))
+px, a = A.limit([(255,)*3]*10, 20.0, 0.2); chk('全色最大でも 0.2A 以下', a <= 0.2001 and sum(map(sum, px))/255*.02 <= 0.2, f'{a:.2f}A'); chk('消灯時に割り算で落ちない', A.limit([(0,)*4]*20, 20., .8)[1] == 0)
 rclpy.init(); n = rclpy.create_node('chk'); got = []; n.create_subscription(ColorRGBA, 'akari/state', lambda m: got.append((m.r, m.g, m.b, m.a)), 10)
 pm, pc, pb = n.create_publisher(String, 'akari/mode', 10), n.create_publisher(ColorRGBA, 'akari/color', 10), n.create_publisher(BatteryState, 'battery_state', 10)
 def see(sec, keep=1.0):
