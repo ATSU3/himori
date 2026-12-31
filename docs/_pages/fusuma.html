@@ -1,0 +1,64 @@
+<!--main--><h1>襖を開ける装置(仮の設計)</h1><p class="lead">モーターでベルトを回し、磁石でつないだ襖を横に引きます。襖は削りません。鴨居の手前に台を 2 つ付けます。</p>
+<div class="note"><p><strong>まだ作っていません。</strong>襖を測る前の仮の寸法です。印刷もモーターの購入も、下の 3 つを測ってからにしてください。</p></div>
+<div class="view" id="v" style="height:min(56vh,430px)"><p class="msg">立体を読み込み中(約 2 MB)</p></div>
+<div class="ctl"><button data-m="0" aria-pressed="true">開け閉め</button><button data-m="1" aria-pressed="false">手で開ける</button><button data-m="2" aria-pressed="false">止めて見る</button></div>
+<p id="say" aria-live="polite" style="min-height:3.8em"></p>
+<h2 id="hakaru">先に測ること</h2>
+<div class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="装置を横から見た断面。測る場所は、鴨居の高さと、鴨居の面から襖の面までの奥行き" style="display:block;width:100%;min-width:560px;background:var(--card);border:1px solid var(--line)" font-family="Hiragino Sans,Noto Sans JP,Meiryo,sans-serif" font-size="15" fill="#2b2622">{{CUT}}</svg></div>
+<div class="scroll"><table><thead><tr><th>測るもの</th><th>仮の値</th><th>違ったら</th></tr></thead><tbody>
+<tr><td><strong>襖を引く力</strong><br>動き始めの一番大きい値</td><td>1.8 kg まで</td><td>1.8 kg を超えたら、先に敷居へ滑りテープを貼る。0.6 kg 以下なら、小さい XL330 でも動く見込み(台は作り直し)</td></tr>
+<tr><td><strong>鴨居の高さ</strong><br>手前に見えている面</td><td>38 mm 以上</td><td>低いと台がはみ出す。台の形を変える</td></tr>
+<tr><td><strong>奥行き</strong><br>鴨居の面から襖の面まで</td><td>15 mm</td><td><code>make_fusuma.py</code> の <code>REC</code> を直して作り直す</td></tr></tbody></table></div>
+<h2>部品</h2>
+<p>7 つとも A1 mini の板 1 枚に収まり、支えなしで約 2 時間半、74 g です(印刷ソフトで確認)。</p>
+<div class="scroll"><table><thead><tr><th>印刷する部品</th><th>大きさ (mm)</th><th>役目</th></tr></thead><tbody>
+{{FPARTS}}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>買う部品</th><th>数</th><th>補足</th></tr></thead><tbody>
+<tr><td><strong><a href="https://e-shop.robotis.co.jp/product.php?id=40">DYNAMIXEL XL430-W250-T</a></strong></td><td>1</td><td>税込 4,070 円(2026-12-31)。M2.6×5 のねじとケーブルが付く</td></tr>
+<tr><td><strong>OpenRB-150</strong></td><td>1</td><td>モーターに指示を出す基板</td></tr>
+<tr><td><strong>12 V の電源</strong></td><td>1</td><td>2 A 以上。OpenRB-150 の端子台につなぐ</td></tr>
+<tr><td>GT2 ベルト 6 mm 幅、切り売り</td><td>約 1.2 m</td><td>輪になっていないもの。長めに買って切る</td></tr>
+<tr><td>軸受 625ZZ</td><td>2</td><td>内径 5、外径 16、幅 5 mm</td></tr>
+<tr><td>ネオジム磁石 直径 10×厚さ 5 mm</td><td>8</td><td>まず 3 組(6 個)で試す</td></tr>
+<tr><td>六角ボルト M5×25、ワッシャー、ナット</td><td>1 組</td><td>反対側のプーリーの軸</td></tr>
+<tr><td>M3×16 のねじとナット / M2×6 のねじ</td><td>2 組 / 4</td><td>ベルトの押さえ / プーリー</td></tr>
+<tr><td>皿木ねじ 3.5 mm、または強力な両面テープ</td><td>6 本</td><td>台を鴨居に留める。借りている家ではテープを使い、はがせるか先に試す</td></tr></tbody></table></div>
+<h2>組み立て</h2>
+<ol class="steps">
+<li>磁石を、動く台と襖側の板に入れて接着します。<strong>入れる前に、向かい合う 2 個が引き合う向き</strong>を確かめて印を付けます。</li>
+<li>金色のプーリー(歯あり)を、モーターの丸い板に M2×6 のねじ 4 本で留めます。</li>
+<li>モーターを台に載せ、下から M2.6×5 のねじ 4 本で留めます。プーリーの穴に、台の細い軸が入ります。</li>
+<li>反対側の台に、<strong>裏から</strong> M5 ボルトを入れます。軸受を入れたプーリー、ワッシャー、ナットの順に付けます。</li>
+<li>2 つの台を鴨居に留めます。軸と軸の間は 555 mm です。</li>
+<li>ベルトを歯を内側にして回し、両端を動く台の上に置きます。押さえを載せ、ねじ 2 本で締めます。</li>
+<li>反対側のプーリーを外へずらしてベルトを張り、ナットを締めます。指で押して少したわむくらいにします。</li>
+<li>襖側の板を、襖の上の木枠に貼ります。紙の所には貼りません。</li></ol>
+<div class="two"><figure><img src="images/fusuma/motor.jpg" alt="モーターの台。灰色のモーターの奥で、金色のプーリーがベルトを回す" width="1000" height="760"><figcaption>モーター側</figcaption></figure><figure><img src="images/fusuma/car.jpg" alt="動く台。ベルトを上から押さえ、下の磁石で襖の板とつながる" width="1000" height="760"><figcaption>動く台。下の 4 つの穴に磁石が入る</figcaption></figure></div>
+<h2>力と速さの計算</h2>
+<div class="scroll"><table><tbody>
+<tr><th>引く力</th><td>約 22 N(2.2 kg の物を持ち上げるほど)。モーターの最大の 2 割で使う</td></tr>
+<tr><th>開く時間</th><td>45 cm で 7〜8 秒を見込む。何も付けない計算値は 5.9 秒</td></tr>
+<tr><th>磁石が外れる力</th><td>1 組で約 6 N。3 組で約 18 N、4 組で約 24 N に、こすれる力が加わる。計算なので、はかりで確かめる</td></tr>
+<tr><th>鴨居からの出っ張り</th><td>約 56 mm</td></tr></tbody></table></div>
+<h2>気をつけること</h2>
+<ul><li>XL430 には、力の上限を正確に決める機能がありません。磁石が外れることと、人を見つけるセンサーの 2 つで、はさまりを防ぎます。センサーの取り付け台は、まだ設計していません。</li>
+<li>OpenRB-150 は、電源の切り替えピンを VIN(DXL) 側にします。同じ基板に 5 V 用の XL330 をつなぐと壊れます。</li>
+<li>モーターの軸に掛けられる横向きの力は、公式ページで見つけられませんでした。ベルトは強く張りすぎないでください。</li>
+<li>磁石が一度外れたあと、動く台が襖をつかみ直せるかは、作って確かめます。</li>
+<li>磁石は強く、指をはさみます。小さな子どもが飲み込むと危険なので、必ず接着します。</li></ul>
+<h2>データ</h2>
+<p>形は <a href="{{REPO}}/blob/main/hardware/fusuma/make_fusuma.py">make_fusuma.py</a> で作ります。<a href="{{REPO}}/blob/main/hardware/fusuma/check_fusuma.py">check_fusuma.py</a> で、組み立てたときにぶつからないことを確かめました。使い方は<a href="{{REPO}}/tree/main/hardware/fusuma">フォルダの説明</a>にあります。</p>
+<p><a href="orchestration.html">協調と襖の構想へ戻る</a></p>
+<script type="module">
+import {stage,stl,T} from './assets/viewer.js';
+const v=document.getElementById('v'),say=document.getElementById('say'),A='./assets/fusuma/',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W=['ベルトに引かれて、動く台と襖が一緒に動きます。閉めるときは、開けるときよりゆっくり動かします。','襖を手で引くと磁石が外れ、モーターが止まったままでも開きます。そのあと、動く台が迎えに行きます。','ドラッグで回せます。画面を押してから指 2 本かホイールで拡大できます。'];
+let mode=calm?2:0,t=0;const btn=[...document.querySelectorAll('[data-m]')],set=m=>{mode=m;t=0;say.textContent=W[m];btn.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))};btn.forEach((b,i)=>b.onclick=()=>set(i));set(mode);
+try{const s=stage(v,{floor:false}),m=(c,r=.55,k=.1)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:k}),K={fixed:m('#4a4a50'),car:m('#4a4a50'),motor:m('#6b7078'),pulley:m('#d9a441',.4,.5),idler:m('#d9a441',.4,.5),plate:m('#d9a441',.4,.5),belt:m('#c0432b',.7,0),kamoi:m('#8a5a34',.7,0),panel:m('#d8ccb0',.95,0)},O={};
+await Promise.all(Object.entries(K).map(async([k,x])=>O[k]=await stl(A+k+'.stl',x,.001)));v.querySelector('.msg').remove();
+const root=new T.Group();s.scene.add(root);for(const k in O){if(k==='pulley'||k==='idler'){const g=new T.Group();g.position.set(k==='idler'?-.5552:0,0,.01925);O[k].geometry.translate(0,0,-.01925);g.add(O[k]);root.add(g);O[k]=g}else root.add(O[k])}
+const e=x=>x<0?0:x>1?1:x*x*(3-2*x),L=.45,put=(c,f)=>{O.car.position.x=-.5+c;O.plate.position.x=O.panel.position.x=-.5+f;O.pulley.rotation.y=O.idler.rotation.y=-c/.01273};
+put(.2,.2);s.fit(O.fixed,[-.28,1,.34],innerWidth<600?1.02:.8);
+s.tick.push(d=>{if(mode===2)return;t+=d;if(mode===0){const x=L*(e(t/4)-e((t-5)/5.5));put(x,x);if(t>11.5)t=0}else{const f=L*(e((t-1)/2)-e((t-7.4)/5)),c=L*(e((t-3.8)/3)-e((t-7.4)/5));put(c,f);if(t>13.5)t=0}})}
+catch(x){v.innerHTML='<p class="msg">立体を表示できませんでした</p>';console.error(x)}
+</script>

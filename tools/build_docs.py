@@ -5,7 +5,8 @@ import csv, html, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
 REPO = 'https://github.com/ATSU3/himori'
-PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', '')]
+PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', ''), ('fusuma', '襖を開ける装置', '')]
+UNDER = {'fusuma': 'orchestration'}      # 上の一覧には出さず、親のページから進む
 parts = json.loads((R/'hardware/parts.json').read_text())
 bom = json.loads((R/'hardware/bom.json').read_text())
 e = html.escape
@@ -38,10 +39,34 @@ def bom_html():
     return '\n'.join(o) + '</tbody></table></div>'
 
 
+FUSUMA = [('f1_motor_mount', 'モーターの台', '110 × 38 × 48', 'モーターを鴨居の手前に持つ'), ('f2_motor_pulley', 'モーターのプーリー', '直径 27 × 9', 'GT2 の 40 歯。ベルトを回す'), ('f3_idler_mount', '反対側の台', '76 × 38 × 8', '長穴で 12 mm 動かし、ベルトを張る'),
+          ('f4_idler_pulley', '反対側のプーリー', '直径 27 × 10', '軸受 2 個で軽く回る'), ('f5_carriage', '動く台', '60 × 26 × 37', 'ベルトと一緒に動き、磁石で襖を引く'), ('f6_belt_jaw', 'ベルトの押さえ', '60 × 9 × 5', 'ベルトの両端をはさむ'), ('f7_fusuma_magnet_plate', '襖側の板', '60 × 20 × 7', '襖の木枠に貼る。磁石が入る')]
+
+
+def fusuma_parts():
+    return '\n'.join(f'<tr><td><a href="../hardware/fusuma/stl/{f}.stl" download>{ja}</a></td><td>{s}</td><td>{note}</td></tr>' for f, ja, s, note in FUSUMA)
+
+
+def cut():
+    """装置の横からの断面 (make_fusuma.py の寸法)。左が部屋の奥、右が手前"""
+    X, Y = lambda y: 285+y*3.6, lambda z: 175-z*3.6
+    b = lambda y0, y1, z0, z1, c, x='': f'<rect x="{X(y0):.1f}" y="{Y(z1):.1f}" width="{(y1-y0)*3.6:.1f}" height="{(z1-z0)*3.6:.1f}" fill="{c}" stroke="#2b2622" {x}/>'
+    pl = lambda q, c: '<path d="M'+'L'.join(f'{X(y):.1f} {Y(z):.1f}' for y, z in q)+f'Z" fill="{c}" stroke="#2b2622"/>'
+    t = lambda y, z, s, a='start', c='#2b2622': f'<text x="{X(y):.0f}" y="{Y(z):.0f}" text-anchor="{a}" fill="{c}">{s}</text>'
+    ln = lambda *q: '<path d="M'+'L'.join(f'{X(y):.1f} {Y(z):.1f}' for y, z in q)+'" fill="none" stroke="#b8331b" stroke-width="2"/>'
+    o = [b(-45, 0, 0, 38, '#c79a68'), b(-38, -15, -40, -1, '#f3ead2'), b(0, 4, 0, 38, '#55555c'), b(4, 48, 0, 5, '#55555c'), b(20, 54, 5, 33.5, '#9aa0a8'), b(8.6, 18, 5.6, 32.9, '#d9a441'),
+         pl([(4.6, 13), (8.5, 13), (8.5, 6), (18, 6), (18, -2), (8.5, -11.5), (8.5, -24), (-7.7, -24), (-7.7, -4), (4.6, -4)], '#77777f'), b(-15, -8, -24, -4, '#d9a441'), b(-13.6, -8.6, -19, -9, '#e9e9ee'), b(-7.1, -2.1, -19, -9, '#e9e9ee'), b(10.3, 16.3, 5.9, 7.3, '#c0432b')]
+    o += [t(-43, 30, '鴨居'), t(-36, -33, '襖'), t(37, 17, 'モーター', 'middle'), t(22, -8, '動く台'), ln((21, -7), (14, -4)), t(12, -30, '磁石'), ln((11, -28), (-3, -16)), t(58, 12, '台'), ln((57, 13), (47, 3)), t(58, 34, 'プーリーとベルト'), ln((57, 35), (14, 35), (14, 31))]
+    o += [ln((-50, 0), (-50, 38)), ln((-52, 0), (-48, 0)), ln((-52, 38), (-48, 38)), t(-53, 17, '鴨居の高さ', 'end', '#b8331b'), ln((-15, -36), (0, -36)), ln((-15, -38), (-15, -34)), ln((0, -38), (0, 0)), t(3, -38, '奥行き', 'start', '#b8331b')]
+    return ''.join(o)
+
+
+CUT = cut()
+
 for name, title, cls in PAGES:
-    body = (R/f'docs/_pages/{name}.html').read_text().replace('{{PARTS}}', cards()).replace('{{BOM}}', bom_html()).replace('{{REPO}}', REPO)
+    body = (R/f'docs/_pages/{name}.html').read_text().replace('{{PARTS}}', cards()).replace('{{BOM}}', bom_html()).replace('{{FPARTS}}', fusuma_parts()).replace('{{CUT}}', CUT).replace('{{REPO}}', REPO)
     hero, _, main = body.rpartition('<!--main-->')
-    nav = ''.join(f'<a href="{n}.html"{" aria-current=page" if n == name else ""}>{t}</a>' for n, t, _ in PAGES[1:])
+    nav = ''.join(f'<a href="{n}.html"{" aria-current=page" if n == UNDER.get(name, name) else ""}>{t}</a>' for n, t, _ in PAGES[1:] if n not in UNDER)
     full = '灯守 HIMORI' if name == 'index' else f'{title} | 灯守 HIMORI'
     (R/f'docs/{name}.html').write_text(f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{full}</title>
