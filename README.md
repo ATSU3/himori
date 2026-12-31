@@ -40,6 +40,11 @@
 
 <p align="center"><img src="docs/images/guide/camera_cable.svg" width="80%" alt="カメラからラズパイまで約 33 cm なので、50 cm のケーブルを使う"></p>
 
+### 提灯の正面に穴を開ける
+カメラを付ける前に、提灯だけを机に置いて切ります。大きさは横 46 mm、縦 20 mm で、骨は切りません。切り口は、あとから付ける「目の輪」で隠れます。
+
+<p align="center"><img src="docs/images/guide/lantern_hole.svg" width="80%" alt="印を付け、内側に厚紙を当てて上下をカッター、左右を小さなはさみで切り、角を補強して目の輪で隠す"></p>
+
 ### そのほかの注意
 | 注意 | 理由 |
 |---|---|
