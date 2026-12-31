@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>協調と襖(構想) | 灯守 HIMORI</title>
+<meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html">遠隔操作</a><a href="orchestration.html" aria-current=page>協調と襖(構想)</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<style>
+.stage{background:var(--card);border:1px solid var(--line);border-radius:3px;margin:1em 0}.stage svg{display:block;width:100%;height:auto}
+.stage text{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;fill:var(--sumi);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button,.ctl button{font:inherit;font-size:.93rem;min-height:44px;padding:6px 15px;border:1px solid var(--sumi);border-radius:3px;background:none;color:var(--sumi);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--sumi);color:var(--washi)}
+.say{border-left:3px solid var(--shu);padding:4px 0 4px 16px;min-height:5.6em;margin:0}.say b{font-family:var(--min);font-size:1.1rem;display:block}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:10px}.ctl span{color:var(--sub);font-size:.9rem;font-variant-numeric:tabular-nums}
+.scroll table{min-width:560px}#fusuma~.scroll table:not(:has(thead)){min-width:0}@media(max-width:560px){.stage text{font-size:22px}#r1 text,#r2 text{font-size:16px}}
+</style>
+<main>
+<h1>協調と襖の構想</h1><p class="lead">灯守が何台もゆずり合って働き、通るときだけ襖が静かに開く家。Open-RMF を交通整理の係にして、Home Assistant と灯守をつなぎます。</p>
+<div class="note"><p><strong>本物はまだありません。</strong>襖の装置はこれから作ります。協調と襖の動きは、シミュレーションで試しました。</p></div>
+
+<p><a href="#nagare">動き</a>、<a href="#kasou">試した結果</a>、<a href="#yakuwari">役割</a>、<a href="#fusuma">襖</a>、<a href="#junban">進め方</a></p>
+<h2 id="nagare">家の中での動き</h2>
+<div class="tabs" id="tabs"></div>
+<div class="stage"><svg viewBox="0 0 640 400" role="img" aria-label="座敷と廊下を上から見た図。灯守 2 台と襖が動く">
+<defs><pattern id="t" width="120" height="60" patternUnits="userSpaceOnUse"><rect width="120" height="60" fill="#dfe0bd"/><path d="M0 0H120M0 0V60" stroke="#6d6a4a" stroke-width="2.5"/></pattern></defs>
+<rect x="140" y="20" width="360" height="180" fill="url(#t)"/><rect x="20" y="216" width="600" height="116" fill="#e6d3b3"/><path d="M20 245H620M20 274H620M20 303H620" stroke="#d2bb94"/><rect x="430" y="332" width="96" height="56" fill="#e6d3b3"/>
+<path d="M330 208H140V20H500V208H410M20 208H620V332H526V388H430V332H20Z" fill="none" stroke="#2b2622" stroke-width="5"/><path d="M328 208H412" stroke="#e6d3b3" stroke-width="9"/>
+<text x="154" y="44">座敷</text><text x="36" y="238">玄関</text><text x="604" y="238" text-anchor="end">台所</text><text x="538" y="376">よけ場所</text>
+<path id="r1p" fill="none" stroke="#b8331b" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><path id="r2p" fill="none" stroke="#2f5d7c" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+<g id="door"><rect x="329" y="202" width="82" height="11" rx="1" fill="#fffdf8" stroke="#80601a" stroke-width="2.5"/><circle cx="399" cy="207.500" r="2.500" fill="#2b2622"/></g><rect x="246" y="202" width="82" height="5" fill="#fffdf8" stroke="#80601a" stroke-width="1.500"/>
+<g id="p"><ellipse rx="15" ry="10" fill="#6a6157"/><circle r="8" fill="#2b2622"/></g>
+<g id="r1"><circle class="g" r="34" fill="#f2b04a" opacity=".28"/><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#241f1b"/><circle r="13" fill="#ffe3ae" stroke="#b48a35" stroke-width="2"/><text y="5" text-anchor="middle" style="font-size:13px;font-weight:600">壱</text></g>
+<g id="r2"><circle class="g" r="34" fill="#f2b04a" opacity=".28"/><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#241f1b"/><circle r="13" fill="#ffe3ae" stroke="#b48a35" stroke-width="2"/><text y="5" text-anchor="middle" style="font-size:13px;font-weight:600">弐</text></g>
+</svg></div><div class="say" id="say" aria-live="polite"></div><div class="ctl"><button id="next">次へ</button><button id="auto"></button><span id="cnt"></span></div>
+
+<h2 id="kasou">仮想の和室で試した結果</h2>
+<p>Gazebo の中に和室と廊下を作り、灯守 2 台と襖を本物の Open-RMF につないで動かしました。下は、そのときの記録の再生です(おもな 5 場面)。</p>
+<div class="tabs" id="ktabs"></div>
+<div class="stage"><svg id="k" viewBox="0 0 640 480" role="img" aria-label="シミュレーションで記録した、灯守 2 台と襖の動き"></svg></div>
+<div class="say" id="ksay"></div><div class="ctl"><button id="kplay"></button><input id="kbar" type="range" min="0" max="1000" value="0" aria-label="再生の位置" style="flex:1;accent-color:#b8331b;min-width:0"><span id="kt"></span></div>
+<h3>立体で見る</h3><p>「2 台がすれ違う」場面の、Gazebo の映像です(3 倍速)。青い柱は、お客さんの代わりです。</p><div class="stage"><video src="assets/orchestration/surechigai.mp4" controls muted loop playsinline preload="metadata" style="display:block;width:100%"></video></div>
+<h3>検査の結果</h3>
+<div class="scroll"><table><thead><tr><th>確かめたこと</th><th>結果(7 場面を 3 回ずつ)</th></tr></thead><tbody>
+<tr><td>行き先に着く</td><td>毎回着いた。すれ違いでは、Open-RMF が弐号を約 30 秒待たせて壱号を先に通した</td></tr>
+<tr><td>壁、襖、人にぶつからない</td><td>0 回。襖を通るときのすき間は片側 9〜10 cm</td></tr>
+<tr><td>襖が開くまで</td><td>約 5 秒。力は決めた上限の 9 N 以内(襖 4 kg、敷居の摩擦 5 N と仮定)</td></tr>
+<tr><td>手がはさまる</td><td>毎回止まり、10 cm 戻って待った</td></tr>
+<tr><td>通信が切れる</td><td>その場で止まり、襖も閉まらなかった。つながると続きを走った</td></tr></tbody></table></div>
+<p>1 回だけ、試験のプログラムが依頼を早く送りすぎて届かず、試験を直してやり直しました。</p>
+<h3>試して見つかり、直したこと</h3>
+<ul><li>柱に引っかかった襖を、押し続けた。→ 動かないのに力が上限なら「はさまった」と見なす。</li><li>戻る途中で Open-RMF の「閉めて」が届き、また閉まろうとした。→ 戻り終わるまで聞かない。</li><li>人が手で閉めるのに、モーターが開けようとして力比べになった。→ 手で触ったあと 3 秒は動かさない。</li><li>道を選び直したとき、Open-RMF が襖の「済んだ」を出し忘れ、開いたままになった(録画で重いとき)。→ 灯守が襖から離れて 5 秒止まっていたら、通訳が代わりに出す。</li><li>襖のすぐ手前から仕事を始めると、Open-RMF が「開けて」と「閉めて」を繰り返し、進めなかった。→ 通訳が気づいて、離れるまで開けておく。</li></ul>
+<h3>まだ分からないこと</h3>
+<ul><li>灯守の走りは簡単な運転手で、自分の位置は正解を渡しています。Nav2 と、本物の位置のずれは試していません。</li><li>襖の重さと摩擦は仮の値です。磁石の外れ方も計算に入れていません。</li><li>人が襖の真ん前に立つと、灯守は 6 cm 手前で止まりました。近すぎるので、待つ場所を襖から離します。</li><li>同じ場所へ 2 台を送ると 4 cm まで近づきました。行き先を重ねない決まりが要ります。</li><li>襖の依頼は、つながる前に 1 回だけ送ると届きませんでした。Home Assistant からは、襖が動くまで送り直す作りにします。</li></ul>
+<h2 id="yakuwari">だれが何を決めるか</h2>
+<div class="scroll"><table><thead><tr><th>係</th><th>決めること</th><th>決めないこと</th></tr></thead><tbody>
+<tr><td><strong>Home Assistant</strong></td><td>いつ、何を頼むか。呼び鈴、時刻、采配の画面</td><td>道順、どの灯守が行くか</td></tr>
+<tr><td><strong>Open-RMF</strong></td><td>どの灯守が行くか、道の順番、襖をいつ開け閉めするか</td><td>目の前の人をよけること</td></tr>
+<tr><td><strong>灯守(Nav2)</strong></td><td>自分の走り方。人や物の前で止まる</td><td>ほかの灯守の予定</td></tr>
+<tr><td><strong>襖の装置</strong></td><td>安全に動けるか。手や物に当たったら自分で止まる</td><td>だれのために開けるか</td></tr></tbody></table></div>
+<p>止まる判断は、灯守と襖がそれぞれ自分で持ちます。Home Assistant や Open-RMF が落ちても、安全は変わりません。</p>
+<p>1 台だけで襖も無ければ、Open-RMF は要りません。2 台目か襖が加わったときに足します。</p>
+
+<h2 id="fusuma">襖を開ける装置</h2>
+<p>今ある襖を削らず、鴨居の手前にベルトを付けて引きます。襖とベルトは磁石でつなぐので、強い力がかかると外れ、いつでも手で開けられます。</p>
+<div class="tabs" id="ftabs"></div>
+<div class="stage"><svg viewBox="0 0 640 400" role="img" aria-label="襖を正面から見た図。鴨居のベルトが磁石で襖を引く">
+<rect width="640" height="400" fill="#f1eadb"/><rect y="352" width="640" height="48" fill="#dfe0bd"/><rect x="60" y="70" width="520" height="282" fill="#cfc6b4"/>
+<rect x="60" y="92" width="262" height="252" fill="#f7f1e2" stroke="#2b2622" stroke-width="5"/><circle cx="84" cy="224" r="8" fill="#80601a"/>
+<g id="hand"><path d="M0 -10h34a9 9 0 0 1 0 20H0z" fill="#c98f6b"/><rect x="34" y="-14" width="46" height="28" rx="4" fill="#4d6275"/></g>
+<g id="f"><rect x="318" y="92" width="262" height="252" fill="#fffdf8" stroke="#2b2622" stroke-width="5"/><path d="M340 316q60-52 110-22t112-40v80H340z" fill="#d9c48d" opacity=".55"/><circle cx="556" cy="224" r="8" fill="#80601a"/><rect x="432" y="74" width="34" height="24" rx="2" fill="#2f5d7c"/></g>
+<rect x="40" y="40" width="560" height="30" fill="#a9794a" stroke="#2b2622" stroke-width="3"/><rect x="40" y="344" width="560" height="12" fill="#a9794a" stroke="#2b2622" stroke-width="3"/>
+<path d="M96 47H544M96 63H544" stroke="#2b2622" stroke-width="3"/><path id="belt" d="M96 47H544" stroke="#d9b365" stroke-width="3" stroke-dasharray="5 9"/><circle cx="96" cy="55" r="9" fill="#ece4d4" stroke="#2b2622" stroke-width="3"/><g id="mo"><circle cx="544" cy="55" r="11" fill="#b8331b" stroke="#2b2622" stroke-width="3"/><path d="M544 46V64" stroke="#fff" stroke-width="3"/></g>
+<g id="mg"><rect x="432" y="60" width="34" height="15" rx="2" fill="#b8331b"/></g>
+<text x="544" y="28" text-anchor="middle">モーター</text><text x="320" y="28" text-anchor="middle">ベルト(鴨居の手前)</text><g id="ml"><text x="449" y="120" text-anchor="middle">磁石</text></g></svg></div>
+<div class="say" id="fsay" aria-live="polite" style="min-height:4.4em"></div>
+<h3>大きさと力の見積り</h3>
+<div class="scroll"><table><tbody>
+<tr><th>開ける幅</th><td>45 cm。灯守の幅は約 19 cm なので、左右に 13 cm ずつ余る</td></tr>
+<tr><th>モーター</th><td>手元にある XL330-M288 と OpenRB-150。力の上限を決めて動かせる</td></tr>
+<tr><th>引く力</th><td>約 9 N(900 g の物を持ち上げるほど)。最大の力の 2 割で使い、歯付きプーリーは 36 歯</td></tr>
+<tr><th>開く時間</th><td>5〜6 秒を見込む。何も付けない計算値は 3.6 秒</td></tr>
+<tr><th>足りないとき</th><td>襖が 9 N で動かなければ、XL430 に替えるか、敷居に滑りテープを貼る</td></tr></tbody></table></div>
+<h3>安全の決まり</h3>
+<ul><li>閉まる途中で重くなったら止まり、少し開いて待つ。</li><li>閉まる所にセンサーを付け、人や猫がいる間は閉めない。</li><li>停電、通信切れ、火災の知らせでは、モーターの力を抜く。手で軽く動く。</li><li>灯守は、襖の状態が「開いた」になり、自分の LiDAR でも空いていると分かってから進む。</li></ul>
+<div class="note"><p><strong>人が開けた襖を閉めないために。</strong>Open-RMF は、頼んだ相手がいないのに扉が開いていると、「閉めて」と送り続けます。そこで、手で動かされたら襖の装置が「人」の名前で開ける依頼を出します。人が閉めるまで、襖は開いたままです。</p></div>
+<h3>つなぎ方</h3>
+<div class="scroll"><table><thead><tr><th>ROS 2 の名前</th><th>だれが送るか</th><th>中身</th></tr></thead><tbody>
+<tr><td><code>/adapter_door_requests</code></td><td>灯守の通訳、Home Assistant、「人」</td><td>開けてほしい、もう済んだ</td></tr>
+<tr><td><code>/door_requests</code></td><td>Open-RMF の扉係</td><td>全員が済んでから「閉めて」</td></tr>
+<tr><td><code>/door_states</code></td><td>襖の装置</td><td>閉・動いている・開・不明</td></tr></tbody></table></div>
+<p>Home Assistant の画面から開けるときも、必ず扉係を通します。灯守が通っている襖を、画面から閉めてしまうことがなくなります。</p>
+
+<h2 id="junban">進め方</h2>
+<p>灯守が 1 台で走れるようになってから、順に足します。</p>
+<ol class="steps">
+<li><strong>襖を測る(いつでも、30 分ほど)</strong><br>吊りはかりで引く力、巻き尺で鴨居の出っ張りと敷居の段差。段差が大きいと、灯守が越えられません。</li>
+<li><strong>机の上で小さな襖を動かす</strong><br>手元のモーターで、開閉、手で外す、はさまったら止まる、の 3 つを試します。合格の線は、各 50 回で失敗 0。</li>
+<li><strong>仮想の和室で 2 台と襖(1 回目は済み)</strong><br>すれ違い、続けて通る、人が開ける、通信切れ。合格の線は、襖に当たること 0 回、にらみ合い 0 回。次は Nav2 で走らせて、もう一度試します。</li>
+<li><strong>本物の襖 1 枚と灯守 1 台</strong><br>お客さんを迎える流れを通しで。人が見ている所で 30 回。</li>
+<li><strong>2 台で働く(2 号機ができたあと)</strong><br>「襖が開いて、灯守が出てくる」場面を通しで動かします。</li></ol>
+<h3>先に決めること</h3>
+<ul><li><strong>どの襖か</strong>: 手前の溝を走る襖を選びます。奥の襖には磁石が届きません。</li><li><strong>どこで動かすか</strong>: Open-RMF は灯守の中ではなく、家で動かし続ける PC に入れます。</li></ul>
+<p>2026 年 12 月 31 日の構想です。扉の動きは Open-RMF の公式プログラム(door_supervisor)、モーターの性能は ROBOTIS の公式ページで確かめました。</p>
+<script src="assets/orchestration/kiroku.js"></script><script>
+(()=>{const K=window.KIROKU,q=x=>document.getElementById(x),X=x=>320+x*100,Y=y=>320-y*100;let n=Object.keys(K)[0],t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,pt=0;
+const rb=(id,c)=>`<g id="${id}"><circle class="g" r="21" fill="#f2b04a" opacity=".3"/><rect x="-9" y="-9.600" width="16" height="19.200" rx="2" fill="#241f1b"/><path d="M7 -4l5 4-5 4z" fill="#b8331b"/><circle r="9" fill="#ffe3ae" stroke="#b48a35"/><text y="4" text-anchor="middle" style="font-size:11px;font-weight:600">${c}</text></g>`;
+q('k').innerHTML=`<rect x="${X(-1.8)}" y="${Y(3)}" width="360" height="240" fill="#dfe0bd"/><rect x="20" y="${Y(.6)}" width="600" height="120" fill="#e6d3b3"/><rect x="${X(1.3)}" y="${Y(-.6)}" width="80" height="80" fill="#e6d3b3"/>`+window.KABE.map(w=>`<path d="M${X(w[0])} ${Y(w[1])}L${X(w[2])} ${Y(w[3])}" stroke="#2b2622" stroke-width="5" stroke-linecap="square"/>`).join('')
++`<text x="150" y="42">座敷</text><text x="30" y="282">玄関</text><text x="610" y="282" text-anchor="end">台所</text><text x="540" y="452">よけ場所</text><rect x="${X(-.9)}" y="${Y(.632)}" width="90" height="2.600" fill="#fffdf8" stroke="#80601a"/><g id="kd"><rect x="${X(0)}" y="${Y(.597)}" width="90" height="3.500" fill="#fffdf8" stroke="#80601a" stroke-width="1.500"/></g><g id="kp"><circle r="14" fill="#4d5a68"/><circle r="7" fill="#2b2622"/></g><g id="kh"><circle r="5" fill="#c98f6b" stroke="#2b2622"/></g>`+rb('ka','壱')+rb('kb','弐')+`<text id="ks" x="30" y="${Y(-1.2)}"></text>`;
+const ks=Object.keys(K);ks.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k===n);b.onclick=()=>{n=k;t=0;q('ktabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};q('ktabs').append(b)});
+const lab=()=>q('kplay').textContent=on?'止める':'再生';q('kplay').onclick=()=>{on=!on;lab()};lab();q('kbar').oninput=e=>{on=false;lab();t=e.target.value/1000*K[n].at(-1)[0]};
+let cap='';function f(now){const D=K[n],E=D.at(-1)[0];if(on){t+=Math.min(.1,(now-pt)/1000)*3;if(t>E+6)t=0}pt=now;const u=Math.min(t,E);let i=D.findIndex(d=>d[0]>u);if(i<0)i=D.length-1;const a=D[Math.max(0,i-1)],b=D[i],k=b[0]>a[0]?Math.min(1,(u-a[0])/(b[0]-a[0])):1,m=j=>a[j]+(b[j]-a[j])*k,P=(e,x,y,r)=>q(e).setAttribute('transform',`translate(${X(x)} ${Y(y)}) rotate(${-r*57.3})`);
+P('ka',m(1),m(2),a[3]);P('kb',m(4),m(5),a[6]);for(const [e,r] of [['ka',a[3]],['kb',a[6]]])q(e).querySelector('text').setAttribute('transform',`rotate(${r*57.3})`);q('kd').setAttribute('transform',`translate(${-m(7)*100} 0)`);P('kp',a[8],a[9],0);P('kh',a[10],a[11],0);
+q('ka').querySelector('.g').setAttribute('fill',a[13]?'#b8331b':'#f2b04a');q('ka').querySelector('.g').setAttribute('r',a[14]?28:21);q('ks').textContent=`襖 ${(m(7)*100).toFixed(0)} cm  頼んでいる相手: ${a[12].join('、')||'なし'}`;
+let c=['',''];for(const d of D){if(d[0]>u+.05)break;if(d.length>15)c=[d[15],d[16]]}const h='<b>'+c[0]+'</b>'+c[1];if(h!==cap)q('ksay').innerHTML=cap=h;q('kbar').value=u/E*1000;q('kt').textContent=`${u.toFixed(0)} / ${E.toFixed(0)} 秒(3 倍速)`;requestAnimationFrame(f)}requestAnimationFrame(f)})();
+</script><script>
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={ 'お客さんを迎える':[
+ {w:'Home Assistant',t:'呼び鈴が鳴りました。「玄関で迎えて」と Open-RMF に頼みます。',a:[320,110],b:[580,290],p:[60,275],d:0},
+ {w:'Open-RMF',t:'座敷の壱号に決めました。道を予約して、壱号に伝えます。',a:[320,110],b:[580,290],p:[60,275],d:0,l1:'M320 110L370 150V275H120'},
+ {w:'壱号の通訳',t:'襖の前に来ました。「開けて」と頼み、開くまで待ちます。',a:[370,150],b:[580,290],p:[60,275],d:0,l1:'M370 150V275H120'},
+ {w:'襖の装置',t:'45 cm 開きました。「開いた」と返します。',a:[370,150],b:[580,290],p:[60,275],d:1,l1:'M370 150V275H120'},
+ {w:'壱号',t:'襖を通ります。通り終わるまで、だれも閉められません。',a:[370,275],b:[580,290],p:[60,275],d:1,l1:'M370 275H120'},
+ {w:'Open-RMF',t:'壱号が「済んだ」と言いました。ほかに頼んだ相手がいないので、閉めます。',a:[250,275],b:[580,290],p:[60,275],d:0,l1:'M250 275H120'},
+ {w:'壱号',t:'玄関に着き、灯りを「よぶ」に変えて迎えます。',a:[122,275],b:[580,290],p:[70,275],d:0,g:1}],
+'2 台がすれ違う':[
+ {w:'Home Assistant',t:'壱号にはお客さんの案内、弐号には玄関への用事を頼みます。',a:[122,275],b:[580,290],p:[70,275],d:0},
+ {w:'Open-RMF',t:'廊下の真ん中でぶつかると先に分かりました。弐号によけ場所を案内します。',a:[180,275],b:[540,290],p:[125,275],d:0,l1:'M180 275H370V110',l2:'M540 290H478V355'},
+ {w:'弐号',t:'よけ場所で待ちます。',a:[290,275],b:[478,355],p:[235,275],d:0,l1:'M290 275H370V110'},
+ {w:'襖の装置',t:'壱号の頼みで開きます。',a:[370,275],b:[478,355],p:[310,275],d:1,l1:'M370 275V110'},
+ {w:'壱号',t:'お客さんと一緒に座敷へ入ります。',a:[370,110],b:[478,355],p:[370,165],d:1},
+ {w:'Open-RMF',t:'道が空いたので、弐号に「どうぞ」と伝えます。襖も閉めます。',a:[430,90],b:[478,285],p:[330,110],d:0,l2:'M478 285H122'},
+ {w:'弐号',t:'玄関に着きました。',a:[430,90],b:[122,275],p:[330,110],d:0}],
+'人が襖を開けた':[
+ {w:'人',t:'座敷から出ようと、手で襖を開けます。磁石が外れるので、軽く動きます。',a:[230,90],b:[580,290],p:[370,170],d:1},
+ {w:'襖の装置',t:'手で動かされたと気づき、「人」の名前で「開けておいて」と Open-RMF に伝えます。',a:[230,90],b:[580,290],p:[370,265],d:1},
+ {w:'弐号',t:'座敷へ入りたいのですが、人がいるので手前で止まります。',a:[230,90],b:[455,275],p:[370,265],d:1,l2:'M455 275H370V110'},
+ {w:'弐号',t:'人が離れたので、開いている襖の前へ進みます。',a:[230,90],b:[370,275],p:[200,275],d:1,l2:'M370 275V110'},
+ {w:'Open-RMF',t:'通り抜けた弐号は「済んだ」と言いましたが、「人」の依頼が残っています。襖は閉めません。',a:[230,90],b:[370,110],p:[120,275],d:1}],
+'通信が切れた':[
+ {w:'壱号',t:'襖を通ろうとした所で、通信が切れました。',a:[370,205],b:[580,290],p:[120,275],d:1,x:1},
+ {w:'壱号',t:'操作画面からの指示が来なくなったので、車輪を止めます。',a:[370,205],b:[580,290],p:[120,275],d:1,x:1},
+ {w:'襖の装置',t:'壱号の「済んだ」が届いていないので、閉めません。モーターの力も抜きます。',a:[370,205],b:[580,290],p:[120,275],d:1,x:1},
+ {w:'Home Assistant',t:'「壱号が襖の所で止まっています」とスマホに知らせます。',a:[370,205],b:[580,290],p:[320,265],d:1,x:1},
+ {w:'人',t:'壱号を手でどけます。つながったら、壱号は今いる場所から道を選び直します。',a:[270,275],b:[580,290],p:[320,265],d:1}]};
+let name=Object.keys(S)[0],i=0,auto=!calm,cur=null,from=null,t0=0,T=calm?1:1500;
+const tabs=(el,ks,f)=>ks.forEach((k,n)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',!n);b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(k)};el.append(b)});
+const st=()=>S[name][i];
+function show(jump){const s=st();const to=[...s.a,...s.b,...s.p,s.d];from=jump||!cur?to:cur.slice();cur=from.slice();t0=performance.now();$('#say').innerHTML='<b>'+s.w+'</b>'+s.t;$('#cnt').textContent=(i+1)+' / '+S[name].length;$('#r1p').setAttribute('d',s.l1||'');$('#r2p').setAttribute('d',s.l2||'')}
+function go(){i=(i+1)%S[name].length;show(i===0)}
+tabs($('#tabs'),Object.keys(S),k=>{name=k;i=0;show(true)});
+$('#next').onclick=()=>{auto=false;lab();go()};const lab=()=>$('#auto').textContent=auto?'自動を止める':'自動で進める';$('#auto').onclick=()=>{auto=!auto;t0=performance.now()-T;lab()};lab();
+const F={'開く':'襖はベルトに引かれて開きます。閉まるときは、開くときよりゆっくり動かします。','手で開ける':'強く引くと磁石が外れ、モーターが止まったままでも開きます。磁石は、次に動くときに襖の所へ迎えに行き、またくっつきます。','手がはさまった':'閉まる途中で重くなると、その場で止まり、少し開いて待ちます。'};
+let fk='開く',f0=0;tabs($('#ftabs'),Object.keys(F),k=>{fk=k;f0=performance.now();$('#fsay').innerHTML='<b>'+k+'</b>'+F[k]});$('#fsay').innerHTML='<b>開く</b>'+F['開く'];
+const e=x=>x<0?0:x>1?1:x*x*(3-2*x),W=200;
+function fus(t){let x=0,m=0,h=null;if(fk==='開く'){x=W*(e((t-.6)/2.4)-e((t-4.6)/3));m=x}else if(fk==='手で開ける'){x=W*e((t-1)/1.2);m=x*0+Math.min(x,W)*e((t-3.6)/1.6);if(t>6.2){const c=W*(1-e((t-6.2)/2));x=c;m=c}h=t<3.2?[556-x,224,1]:null}else{const c=e((t-.6)/2.2);x=W-120*c;if(t>2.8)x=80+50*e((t-3.3)/.8);m=x;h=[503,250,1]}
+ $('#f').setAttribute('transform',`translate(${-x} 0)`);$('#mg').setAttribute('transform',`translate(${-m} 0)`);$('#ml').setAttribute('transform',`translate(${-m} 0)`);$('#belt').setAttribute('stroke-dashoffset',m);$('#mo').setAttribute('transform',`rotate(${-m*5} 544 55)`);const H=$('#hand');H.style.display=h?'':'none';if(h)H.setAttribute('transform',`translate(${h[0]} ${h[1]})`)}
+$('#hand').parentNode.append($('#hand'));
+function draw(n){const s=st(),to=[...s.a,...s.b,...s.p,s.d],k=e((n-t0)/T);cur=to.map((v,j)=>from[j]+(v-from[j])*k);const P=(q,x,y)=>$(q).setAttribute('transform',`translate(${x} ${y})`);P('#r1',cur[0],cur[1]);P('#r2',cur[2],cur[3]);P('#p',cur[4],cur[5]);P('#door',-82*cur[6],0);
+ const g=$('#r1 .g');g.setAttribute('opacity',s.x?.06:s.g&&!calm?.25+.25*Math.sin(n/250):.28);g.setAttribute('fill',s.x?'#b8331b':'#f2b04a');if(auto&&n-t0>T+3000)go();
+ fus(calm?{'開く':3.6,'手で開ける':3,'手がはさまった':5}[fk]:((n-f0)/1000)%9);requestAnimationFrame(draw)}
+show(true);requestAnimationFrame(draw);
+</script>
+</main>
+<footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>
+</body></html>

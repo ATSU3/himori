@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遠隔操作 | 灯守 HIMORI</title>
 <meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html" aria-current=page>遠隔操作</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html" aria-current=page>遠隔操作</a><a href="orchestration.html">協調と襖(構想)</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
 <main>
 <h1>遠隔操作</h1><p class="lead">家の中でも外でも、スマホや PC の画面から灯守を動かせます。操作画面は「灯守 采配」という別のリポジトリにあります。</p>
 <div class="note"><p>組み立てた実機での確認はまだです。通信が切れたら止まる作りですが、見える所に人がいるときだけ動かしてください。</p></div>
@@ -23,6 +23,8 @@ cd ~/himori_ws &amp;&amp; colcon build --symlink-install</code></pre>
 <h2>必要なもの</h2>
 <ul><li><strong>ロボットの Raspberry Pi 4</strong>: ROS 2、himori、つなぎ役、Tailscale。</li><li><strong>Home Assistant を動かす機械</strong>: 別のラズパイ、余っている PC、Proxmox の仮想マシンなど。ロボットのラズパイとは分けます。</li><li><strong>スマホか PC</strong>: ブラウザか Home Assistant のアプリと、Tailscale。</li></ul>
 <p>入れ方と設定は「<a href="https://atsu3.github.io/himori-saihai/docs/setup.html">Home Assistant の準備</a>」にまとめています。</p>
+
+<h2>この先の構想</h2><p>灯守を 2 台に増やし、通るときだけ襖が開く家を考えています。「<a href="orchestration.html">協調と襖</a>」に、案とシミュレーションの結果をまとめました。</p>
 </main>
 <footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>
 </body></html>

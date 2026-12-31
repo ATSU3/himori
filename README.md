@@ -23,6 +23,7 @@
 | 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
 | スマホから動かす | [遠隔操作](https://atsu3.github.io/himori/docs/remote.html)。操作画面は [himori-saihai](https://github.com/ATSU3/himori-saihai)(Home Assistant と Tailscale を使う) |
+| この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
 
 ## 作る前に知っておくこと
 詳しい手順は [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) にあります。**つなぐ前に電池を外してください。** 長さは図面からの見積りで、灯りの配線は実物では未確認です。

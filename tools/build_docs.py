@@ -5,7 +5,7 @@ import csv, html, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
 REPO = 'https://github.com/ATSU3/himori'
-PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('about', 'ライセンス', '')]
+PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', '')]
 parts = json.loads((R/'hardware/parts.json').read_text())
 bom = json.loads((R/'hardware/bom.json').read_text())
 e = html.escape
