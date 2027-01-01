@@ -35,6 +35,9 @@ The model is in [`himori.urdf.xacro`](ros2/himori_description/urdf/himori.urdf.x
 
 The full [documentation site](https://atsu3.github.io/himori/) is in Japanese and includes a 3D viewer.
 
+## Reinforcement learning experiments
+[`rl/`](rl/README.md) (Japanese) has Isaac Lab environments for avoiding pillars and for crossing tatami edges and door sills. Simulation only: neither clearly beat simple rules, and Nav2 was not compared. You do not need it to build HIMORI.
+
 ## Bill of materials
 HIMORI uses a TurtleBot3 Burger kit with a **Raspberry Pi 4**. See [`hardware/BOM.md`](hardware/BOM.md) (Japanese) or [`BOM.csv`](hardware/BOM.csv) for quantities and shop links.
 

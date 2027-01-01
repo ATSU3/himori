@@ -1,0 +1,20 @@
+# Isaac Lab 3.0 のコンテナで動かす。イメージは各自で用意し、ISAACLAB_IMAGE で名前を渡す
+services:
+  lab:
+    image: ${ISAACLAB_IMAGE:?Isaac Lab 3.0 のイメージ名を ISAACLAB_IMAGE に入れてください}
+    network_mode: host
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - ACCEPT_EULA=${ACCEPT_EULA:-}            # NVIDIA の使用条件に同意する場合だけ Y を渡す
+      - OMNI_KIT_ACCEPT_EULA=${ACCEPT_EULA:-}
+      - PYTHONUNBUFFERED=1
+      - OPENBLAS_NUM_THREADS=1
+    shm_size: 4gb
+    user: "${UID_GID:-1000:1000}"
+    entrypoint: /bin/bash
+    volumes:
+      - ./:/project:rw
+      - ./logs:/workspace/isaaclab/logs:rw
+      - ../ros2/himori_description:/himori_description:ro

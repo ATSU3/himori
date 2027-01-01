@@ -38,6 +38,7 @@
 | スマホから動かす | [遠隔操作](https://atsu3.github.io/himori/docs/remote.html)。操作画面は [himori-saihai](https://github.com/ATSU3/himori-saihai)(Home Assistant と Tailscale を使う) |
 | 鳴き声を付ける(オプション) | [スピーカーあり版の差し替え表](https://atsu3.github.io/himori/docs/speaker.html#swap) |
 | この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
+| 強化学習の実験を見る | [rl/](rl/README.md)。柱をよける動きと、畳の縁・敷居を越える動き(シミュレーションのみ) |
 
 ## 作る前に知っておくこと
 詳しい手順は [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) にあります。**つなぐ前に電池を外してください。** 長さは図面からの見積りで、灯りの配線は実物では未確認です。
@@ -87,6 +88,7 @@ ros2/                ROS 2 Jazzy のパッケージ
   himori_description URDF / xacro とメッシュ
   himori_bringup     実機、Gazebo、Nav2 の起動、灯りと鳴き声の制御、声の wav
   test/              シミュレーションの検査
+rl/                  強化学習の実験 (Isaac Lab)。作るのには不要
 docs/                説明サイト (GitHub Pages)
 tools/               サイト、メッシュ、URDF、鳴き声を作る道具
 ```
@@ -98,7 +100,7 @@ Copyright © 2026 ATSU3
 | 対象 | ライセンス |
 |---|---|
 | `hardware/`、`docs/`、`ros2/himori_description/meshes/` | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
-| `ros2/`(メッシュ以外)、`tools/` | [Apache-2.0](LICENSES/Apache-2.0.txt) |
+| `ros2/`(メッシュ以外)、`rl/`、`tools/` | [Apache-2.0](LICENSES/Apache-2.0.txt) |
 | `docs/assets/vendor/`(three.js) | [MIT](docs/assets/vendor/three.LICENSE.txt) |
 
 「灯守 HIMORI」の名前を自分の商品名として使う許可は含みません。改良版には別の名前を付けてください。
