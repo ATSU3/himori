@@ -18,7 +18,7 @@
 センサー・灯り・音,M5Stack SK6812 LEDテープ 50cm(A093),1,提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm,スイッチサイエンス,https://www.switch-science.com/products/6914
 センサー・灯り・音,M5Stack SK6812 LEDテープ 50cm(A093),1,提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm,Amazon,https://www.amazon.co.jp/dp/B0D77Z3RVN
 センサー・灯り・音,USB接続ミニマイク(ADA-3367),任意 1,"声の聞き取り用。この型番での動作は未確認。1,265円",スイッチサイエンス,https://www.switch-science.com/products/3151
-センサー・灯り・音,USB接続ミニステレオスピーカー(ADA-3369),任意 1,鳴き声用。84 × 43 × 32 mm。重箱の部品 6 個を「スピーカー版」に替えると前の板の裏に収まる。実物での動作は未確認。形が似た別の商品は厚みが違うことがあり、腕に合わない,スイッチサイエンス,https://www.switch-science.com/products/3152
+センサー・灯り・音,USB接続ミニステレオスピーカー(ADA-3369),任意 1,スピーカーあり版(オプション)だけで使う。標準のスピーカーなし版には要らない。84 × 43 × 32 mm。重箱の部品 6 個を「スピーカーあり版」に替えると前の板の裏に収まる。実物での動作は未確認。形が似た別の商品は厚みが違うことがあり、腕に合わない,スイッチサイエンス,https://www.switch-science.com/products/3152
 配線・ケーブル,カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔),1,カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない,Amazon,https://www.amazon.co.jp/dp/B00POUXQRU
 配線・ケーブル,カメラ用 FFC ケーブル 50 cm(両端 15 ピン、1 mm 間隔),1,カメラからラズパイまで約 33 cm。付属に多い 15 cm では届かない,Amazon 別の候補,https://www.amazon.co.jp/dp/B07SM6JTTM
 配線・ケーブル,Grove 4 ピン → メスのジャンパー線 20 cm,1,LED テープとラズパイをつなぐ。5 本組のうち 1 本を使う,Amazon,https://www.amazon.co.jp/dp/B08KXQYJDH
@@ -66,8 +66,8 @@
 印刷する部品 黒,目の輪,1,カメラのまわりの丸い枠。花弁を留める爪がある,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/3_lantern_head_black/18_eye_ring.stl
 印刷する部品 金,雪吊り,1,兼六園の雪吊りをかたどった頭,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/4_lantern_head_gold/15_yukitsuri_cone.stl
 印刷する部品 金,梅鉢の花弁,5,裏の柱で、目の輪にパチッと留まる,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/4_lantern_head_gold/19_petal_x5.stl
-印刷する部品 黒,共通段(高),1,標準より 3 mm 高い段。二の段の 1 個と差し替える,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/31_speaker_tier.stl
-印刷する部品 黒,絵柄の板 亀甲(高),2,二の段の左右,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/33_speaker_panel_kikko_x2.stl
-印刷する部品 黒,絵柄の板 木虫籠(高),1,二の段の後ろ。標準の木虫籠は 2 枚に減らす,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/34_speaker_panel_kimusuko.stl
-印刷する部品 黒,ラズパイ台(後ろ寄せ),1,ラズパイを後ろへ寄せて、前にスピーカーの場所を空ける,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/35_speaker_raspberry_pi_tray.stl
-印刷する部品 金,絵柄の板 七宝(スピーカー受け),1,二の段の前。裏の腕でスピーカーをつかむ,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/6_speaker_gold/32_speaker_panel_shippo.stl
+オプション(スピーカーあり版) 印刷する部品 黒,共通段(高),1,標準より 3 mm 高い段。二の段の 1 個と差し替える。外す部品: 共通段(2 個のうち、上の 1 個),STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/31_speaker_tier.stl
+オプション(スピーカーあり版) 印刷する部品 黒,絵柄の板 亀甲(高),2,二の段の左右。外す部品: 絵柄の板 亀甲(2 枚),STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/33_speaker_panel_kikko_x2.stl
+オプション(スピーカーあり版) 印刷する部品 黒,絵柄の板 木虫籠(高),1,二の段の後ろ。標準の木虫籠は 2 枚に減らす。外す部品: 絵柄の板 木虫籠(3 枚のうち、後ろの 1 枚),STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/34_speaker_panel_kimusuko.stl
+オプション(スピーカーあり版) 印刷する部品 黒,ラズパイ台(後ろ寄せ),1,ラズパイを後ろへ寄せて、前にスピーカーの場所を空ける。外す部品: ラズパイ台,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/5_speaker_black/35_speaker_raspberry_pi_tray.stl
+オプション(スピーカーあり版) 印刷する部品 金,絵柄の板 七宝(スピーカー受け),1,二の段の前。裏の腕でスピーカーをつかむ。外す部品: 絵柄の板 七宝,STL,https://github.com/ATSU3/himori/blob/main/hardware/stl/6_speaker_gold/32_speaker_panel_shippo.stl

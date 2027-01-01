@@ -29,7 +29,7 @@ TurtleBot3 のセットとは別に用意します。
 | **Arducam IMX219 カメラ** | 1 | ロボットの目。25 × 24 mm の基板と、小さな標準レンズのもの | [Amazon](https://www.amazon.co.jp/dp/B09V576TFN) |
 | **M5Stack SK6812 LEDテープ 50cm(A093)** | 1 | 提灯の灯り。5V。使うのは LED 10 個分、約 17.5 cm | [スイッチサイエンス](https://www.switch-science.com/products/6914)<br>[Amazon](https://www.amazon.co.jp/dp/B0D77Z3RVN) |
 | **USB接続ミニマイク(ADA-3367)** | 任意 1 | 声の聞き取り用。この型番での動作は未確認。1,265円 | [スイッチサイエンス](https://www.switch-science.com/products/3151) |
-| **USB接続ミニステレオスピーカー(ADA-3369)** | 任意 1 | 鳴き声用。84 × 43 × 32 mm。重箱の部品 6 個を「スピーカー版」に替えると前の板の裏に収まる。実物での動作は未確認。形が似た別の商品は厚みが違うことがあり、腕に合わない | [スイッチサイエンス](https://www.switch-science.com/products/3152) |
+| **USB接続ミニステレオスピーカー(ADA-3369)** | 任意 1 | スピーカーあり版(オプション)だけで使う。標準のスピーカーなし版には要らない。84 × 43 × 32 mm。重箱の部品 6 個を「スピーカーあり版」に替えると前の板の裏に収まる。実物での動作は未確認。形が似た別の商品は厚みが違うことがあり、腕に合わない | [スイッチサイエンス](https://www.switch-science.com/products/3152) |
 
 ## 配線・ケーブル
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""xacro から himori.urdf (標準版) と himori_speaker.urdf (スピーカー版) を書き出す。直すのは xacro だけで、この 2 つは手で直さない。
+"""xacro から himori.urdf (標準版) と himori_speaker.urdf (スピーカーあり版) を書き出す。直すのは xacro だけで、この 2 つは手で直さない。
 
   pip install xacro
   python3 tools/build_urdf.py          書き出す

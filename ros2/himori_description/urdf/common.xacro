@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
   <!-- 寸法・質量・色と、共通のマクロ -->
   <xacro:property name="M" value="package://himori_description/meshes"/>
-  <!-- speaker:=true (スピーカー版) では、上の段が 3 mm 高くなり、その上の物が全部 3 mm 上がる -->
+  <!-- speaker:=true (スピーカーあり版) では、上の段が 3 mm 高くなり、その上の物が全部 3 mm 上がる -->
   <xacro:if value="$(arg speaker)"><xacro:property name="up" value="0.003"/><xacro:property name="variant" value="_speaker"/></xacro:if>
   <xacro:unless value="$(arg speaker)"><xacro:property name="up" value="0.0"/><xacro:property name="variant" value=""/></xacro:unless>
   <!-- 実機で合わせる値 -->

@@ -34,7 +34,7 @@ electronics = [
     box((-84.5, -37.5, 62.2), (20.5, 37.5, 63.4)), box((-84.5, 8, 63.4), (-70.5, 17, 74.6)), box((-84.5, -10, 63.4), (-75.5, 2, 72.6)),   # OpenCR
     box((-60, -29.5, 104.3), (-4, 55, 105.4)), box((-22.3, -29.5, 105.4), (-6.3, -8.2, 118.9)),   # Raspberry Pi
     box((-39.6, -29.7, 105.4), (-26.5, -12.2, 121)), box((-57.6, -29.7, 105.4), (-44.5, -12.2, 121))]
-# スピーカー版: ラズパイが 21.5 mm 後ろへ下がり、前に USB スピーカー (84 x 43 x 32, 両端が丸い) が寝る
+# スピーカーあり版: ラズパイが 21.5 mm 後ろへ下がり、前に USB スピーカー (84 x 43 x 32, 両端が丸い) が寝る
 pi = T.util.concatenate([m.copy() for m in electronics[-4:]]); pi.apply_translation((-21.5, 0, 0))
 ends = [T.creation.cylinder(21.5, 32, sections=48, transform=T.transformations.translation_matrix((10.5, y, 117.3))) for y in (-20.5, 20.5)]
 speaker = electronics[:-4]+[pi, box((-11, -20.5, 101.3), (32, 20.5, 133.3))]+ends

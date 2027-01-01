@@ -13,7 +13,10 @@
 <h2>つくりの考え方</h2>
 <p>印刷した部品どうしは、ねじを使わず「パチッ」とはまります。重箱は 138 mm 角、高さ 42 mm の段を重ねる共通の規格で、90 度ずつ回しても合います。1 つの部品は 1 色なので、多色印刷はいりません。</p>
 <figure><img src="images/exploded.jpg" alt="部品を上下に離した分解図" width="1100" height="1900" loading="lazy" style="width:min(460px,100%);margin:auto"><figcaption style="text-align:center">分解図。青い部品は TurtleBot3 などの市販品です。</figcaption></figure>
-<h2>鳴くこともできる</h2><p>重箱の部品を 6 個替えると、前の板の裏に USB スピーカーが入ります。自作の鳴き声 4 つと、部品のデータを「<a href="speaker.html">スピーカー版</a>」で公開しています。CAD の上で確かめた試作で、実物ではまだ鳴らしていません。</p>
+<h2 id="versions">2 つの版</h2><p>標準はスピーカーなし版です。迷ったら、こちらを作ってください。鳴き声がほしいときだけ、部品を 6 個替えて「<a href="speaker.html">スピーカーあり版</a>」にできます。あとから替えることもできます。</p>
+<div class="scroll"><table><thead><tr><th></th><th>スピーカーなし版(標準)</th><th>スピーカーあり版(オプション)</th></tr></thead><tbody>
+<tr><th>鳴き声</th><td>なし</td><td>あり(自作の 4 声)</td></tr><tr><th>印刷する部品</th><td>47 個</td><td>47 個。そのうち 6 個が専用の部品</td></tr><tr><th>買い足す物</th><td>なし</td><td>USB スピーカー(ADA-3369)</td></tr><tr><th>高さ</th><td>426 mm</td><td>429 mm</td></tr><tr><th>質量(見積り)</th><td>約 1.45 kg</td><td>約 1.53 kg</td></tr><tr><th>ROS 2 の起動</th><td>そのまま</td><td><code>speaker:=true</code> を付ける</td></tr></tbody></table></div>
+<p>スピーカーあり版は CAD の上で確かめた試作で、実物ではまだ鳴らしていません。</p>
 <h2>作る順番</h2>
 <ol class="steps"><li><a href="print.html#fit">はめ合いの試し</a>を印刷して、プリンターとの相性を確かめる</li><li><a href="parts.html">部品</a>を黒と金で印刷する</li><li><a href="bom.html">市販の部品</a>をそろえる</li><li><a href="assembly.html">組み立てる</a></li><li><a href="ros2.html">ROS 2</a> で動かす。先にシミュレーションだけ試すこともできる</li></ol>
 </main>

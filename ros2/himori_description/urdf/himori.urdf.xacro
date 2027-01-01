@@ -2,7 +2,7 @@
 <!-- 灯守 HIMORI。車輪とキャスターの位置は TurtleBot3 Burger と同じ (輪距 160 mm, 車輪半径 33 mm) なので、OpenCR は純正ファームのまま使う。
      xacro himori.urdf.xacro            実機用
      xacro himori.urdf.xacro sim:=true  Gazebo 用
-     xacro himori.urdf.xacro speaker:=true  スピーカー版 (sim と同時に使える) -->
+     xacro himori.urdf.xacro speaker:=true  スピーカーあり版 (sim と同時に使える) -->
 <robot name="himori" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:arg name="sim" default="false"/>
   <xacro:arg name="speaker" default="false"/>

@@ -21,7 +21,7 @@ def generate_launch_description():
         DeclareLaunchArgument('use_opencr', default_value='true'),
         DeclareLaunchArgument('use_light', default_value='true', description='提灯の灯り (LED)'),
         DeclareLaunchArgument('light_mode', default_value='candle', description='off / steady / candle / call'),
-        DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカー版。形を切り替え, 鳴き声を使えるようにする'),
+        DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカーあり版。形を切り替え, 鳴き声を使えるようにする'),
         DeclareLaunchArgument('accel', default_value='0.6', description='車輪の加速度制限 m/s^2'),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
              parameters=[{'robot_description': ParameterValue(Command(['xacro ', xacro, ' speaker:=', Conf('speaker')]), value_type=str)}]),

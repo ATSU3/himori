@@ -14,7 +14,7 @@ def generate_launch_description():
     xacro = os.path.join(d, 'urdf', 'himori.urdf.xacro'); world = os.path.join(b, 'worlds', 'zashiki.sdf')
     sim = {'use_sim_time': True}
     return LaunchDescription([
-        DeclareLaunchArgument('headless', default_value='false'), DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカー版の形'),
+        DeclareLaunchArgument('headless', default_value='false'), DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカーあり版の形'),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(d)),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(share('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),

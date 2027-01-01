@@ -13,6 +13,17 @@
 - 印刷した部品どうしは、ねじなしで「パチッ」とはまる
 - 黒と金の 2 色。全部の部品が 180 mm 角の造形範囲に入る
 
+## 2 つの版
+| | スピーカーなし版(標準) | スピーカーあり版(オプション) |
+|---|---|---|
+| 鳴き声 | なし | あり(自作の 4 声) |
+| 印刷する部品 | 47 個 | 47 個。そのうち 6 個が専用の部品 |
+| 買い足す物 | なし | USB スピーカー(ADA-3369) |
+| データ | `hardware/stl/` の 1 〜 4 | 1 〜 4 のうち 6 個を、`5_speaker_black` と `6_speaker_gold` に替える |
+| ROS 2 の起動 | そのまま | `speaker:=true` を付ける |
+
+迷ったら標準のスピーカーなし版を作ってください。[スピーカーあり版](https://atsu3.github.io/himori/docs/speaker.html)は CAD で確かめた段階で、印刷と本物のスピーカーでの確認はまだです。
+
 ## はじめかた
 | したいこと | 見る場所 |
 |---|---|
@@ -23,7 +34,7 @@
 | 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
 | スマホから動かす | [遠隔操作](https://atsu3.github.io/himori/docs/remote.html)。操作画面は [himori-saihai](https://github.com/ATSU3/himori-saihai)(Home Assistant と Tailscale を使う) |
-| 鳴き声を付ける | [スピーカー版](https://atsu3.github.io/himori/docs/speaker.html)。重箱の部品を 6 個替えて USB スピーカーを入れる。CAD で確かめた段階で、実物では未確認 |
+| 鳴き声を付ける(オプション) | [スピーカーあり版の差し替え表](https://atsu3.github.io/himori/docs/speaker.html#swap) |
 | この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
 
 ## 作る前に知っておくこと
@@ -66,7 +77,7 @@
 ## 構成
 ```
 hardware/            印刷する部品
-  stl/               STL。色と場所ごとに 7 つのフォルダ(5 と 6 はスピーカー版の差し替え)
+  stl/               STL。色と場所ごとに 7 つのフォルダ(5 と 6 はオプションのスピーカーあり版)
   3mf/               Bambu Lab A1 mini 用のデータ
   parts.json         部品の名前、個数、大きさ
   BOM.md / BOM.csv   市販の部品と購入先(元のデータは bom.json)

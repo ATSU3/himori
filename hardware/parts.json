@@ -35,11 +35,11 @@
 {"dir":"4_lantern_head_gold","ja":"提灯と頭(金)","en":"Lantern and head, gold","color":"金","parts":[
   {"id": "15_yukitsuri_cone", "ja": "雪吊り", "note": "兼六園の雪吊りをかたどった頭", "en": "Yukitsuri cone", "qty": 1, "size": [86, 86, 22]},
   {"id": "19_petal_x5", "ja": "梅鉢の花弁", "note": "裏の柱で、目の輪にパチッと留まる", "en": "Umebachi petal (snap-in)", "qty": 5, "size": [19, 19, 8]}]},
-{"dir":"5_speaker_black","ja":"スピーカー版(黒)","en":"Speaker version, black","color":"黒","option":true,"parts":[
-  {"id": "31_speaker_tier", "ja": "共通段(高)", "note": "標準より 3 mm 高い段。二の段の 1 個と差し替える", "en": "Tall tier (replaces one common tier)", "qty": 1, "size": [138, 138, 52]},
-  {"id": "33_speaker_panel_kikko_x2", "ja": "絵柄の板 亀甲(高)", "note": "二の段の左右", "en": "Tall panel, kikko hexagons", "qty": 2, "size": [39, 104, 2]},
-  {"id": "34_speaker_panel_kimusuko", "ja": "絵柄の板 木虫籠(高)", "note": "二の段の後ろ。標準の木虫籠は 2 枚に減らす", "en": "Tall panel, kimusuko lattice", "qty": 1, "size": [39, 104, 2]},
-  {"id": "35_speaker_raspberry_pi_tray", "ja": "ラズパイ台(後ろ寄せ)", "note": "ラズパイを後ろへ寄せて、前にスピーカーの場所を空ける", "en": "Raspberry Pi tray, shifted back", "qty": 1, "size": [105, 108, 14]}]},
-{"dir":"6_speaker_gold","ja":"スピーカー版(金)","en":"Speaker version, gold","color":"金","option":true,"parts":[
-  {"id": "32_speaker_panel_shippo", "ja": "絵柄の板 七宝(スピーカー受け)", "note": "二の段の前。裏の腕でスピーカーをつかむ", "en": "Panel, shippo circles, with speaker clip", "qty": 1, "size": [41, 104, 32]}]}
+{"dir":"5_speaker_black","ja":"オプション: スピーカーあり版(黒)","en":"Option: with speaker, black","color":"黒","option":true,"parts":[
+  {"id": "31_speaker_tier", "replaces": "共通段(2 個のうち、上の 1 個)", "ja": "共通段(高)", "note": "標準より 3 mm 高い段。二の段の 1 個と差し替える", "en": "Tall tier (replaces one common tier)", "qty": 1, "size": [138, 138, 52]},
+  {"id": "33_speaker_panel_kikko_x2", "replaces": "絵柄の板 亀甲(2 枚)", "ja": "絵柄の板 亀甲(高)", "note": "二の段の左右", "en": "Tall panel, kikko hexagons", "qty": 2, "size": [39, 104, 2]},
+  {"id": "34_speaker_panel_kimusuko", "replaces": "絵柄の板 木虫籠(3 枚のうち、後ろの 1 枚)", "ja": "絵柄の板 木虫籠(高)", "note": "二の段の後ろ。標準の木虫籠は 2 枚に減らす", "en": "Tall panel, kimusuko lattice", "qty": 1, "size": [39, 104, 2]},
+  {"id": "35_speaker_raspberry_pi_tray", "replaces": "ラズパイ台", "ja": "ラズパイ台(後ろ寄せ)", "note": "ラズパイを後ろへ寄せて、前にスピーカーの場所を空ける", "en": "Raspberry Pi tray, shifted back", "qty": 1, "size": [105, 108, 14]}]},
+{"dir":"6_speaker_gold","ja":"オプション: スピーカーあり版(金)","en":"Option: with speaker, gold","color":"金","option":true,"parts":[
+  {"id": "32_speaker_panel_shippo", "replaces": "絵柄の板 七宝", "ja": "絵柄の板 七宝(スピーカー受け)", "note": "二の段の前。裏の腕でスピーカーをつかむ", "en": "Panel, shippo circles, with speaker clip", "qty": 1, "size": [41, 104, 32]}]}
 ]

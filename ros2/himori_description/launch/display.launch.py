@@ -12,7 +12,7 @@ def generate_launch_description():
     share = get_package_share_directory('himori_description')
     desc = ParameterValue(Command(['xacro ', os.path.join(share, 'urdf', 'himori.urdf.xacro'), ' speaker:=', LaunchConfiguration('speaker')]), value_type=str)
     return LaunchDescription([
-        DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカー版の形'),
+        DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカーあり版の形'),
         Node(package='robot_state_publisher', executable='robot_state_publisher', parameters=[{'robot_description': desc}]),
         Node(package='joint_state_publisher', executable='joint_state_publisher'),
         Node(package='rviz2', executable='rviz2', arguments=['-d', os.path.join(share, 'rviz', 'himori.rviz')]),

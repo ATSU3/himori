@@ -1,20 +1,22 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>スピーカー版 | 灯守 HIMORI</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>スピーカーあり版 | 灯守 HIMORI</title>
 <meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html" aria-current=page>部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html">組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html">遠隔操作</a><a href="orchestration.html">協調と襖(構想)</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
 <main>
-<h1>スピーカー版</h1><p class="lead">灯守が鳴けるように、USB スピーカーを前の板の裏に入れる形です。重箱の部品を 6 個だけ差し替えます。</p>
+<h1>スピーカーあり版(オプション)</h1><p class="lead">灯守が鳴けるように、USB スピーカーを前の板の裏に入れる形です。標準のスピーカーなし版から、重箱の部品を 6 個だけ差し替えます。標準版だけを作る場合、このページの部品は要りません。</p>
 <div class="note"><p><strong>CAD の上だけで確かめた試作です。</strong>まだ印刷しておらず、本物のスピーカーをはめたことも、鳴らしたこともありません。先に「七宝(スピーカー受け)」を 1 枚だけ印刷し、はまり具合を見てください。</p></div>
 <h2>使うスピーカー</h2><p><a href="https://www.switch-science.com/products/3152">USB接続ミニステレオスピーカー(ADA-3369)</a>、84 × 43 × 32 mm 用です。USB の線 1 本で、電気と音の両方がつながります。</p>
 <p>よく似た形の商品でも、厚みが 30 mm のように違うことがあります。この腕は 84 × 43 × 32 mm に合わせてあるので、別の商品を使うときは寸法を測ってください。</p>
-<h2 id="swap">差し替える部品</h2><div class="scroll"><table><thead><tr><th>標準版</th><th>スピーカー版</th><th>数</th></tr></thead><tbody>
+<h2 id="swap">差し替える部品</h2><div class="scroll"><table><thead><tr><th>外す部品(標準)</th><th>入れる部品(オプション)</th><th>数</th></tr></thead><tbody>
 <tr><td>共通段(2 個のうち、上の 1 個)</td><td><a href="../hardware/stl/5_speaker_black/31_speaker_tier.stl" download>共通段(高)</a></td><td>1</td></tr>
 <tr><td>絵柄の板 七宝</td><td><a href="../hardware/stl/6_speaker_gold/32_speaker_panel_shippo.stl" download>七宝(スピーカー受け)</a>。金で印刷</td><td>1</td></tr>
 <tr><td>絵柄の板 亀甲</td><td><a href="../hardware/stl/5_speaker_black/33_speaker_panel_kikko_x2.stl" download>亀甲(高)</a></td><td>2</td></tr>
 <tr><td>絵柄の板 木虫籠(3 枚のうち 1 枚)</td><td><a href="../hardware/stl/5_speaker_black/34_speaker_panel_kimusuko.stl" download>木虫籠(高)</a></td><td>1</td></tr>
 <tr><td>ラズパイ台</td><td><a href="../hardware/stl/5_speaker_black/35_speaker_raspberry_pi_tray.stl" download>ラズパイ台(後ろ寄せ)</a></td><td>1</td></tr></tbody></table></div>
-<p>ほかの部品は標準版と同じです。全体の高さは 426 mm から 429 mm に、質量は約 1.45 kg から約 1.53 kg になる見込みです。</p>
+<p>ほかの部品は標準版と同じです。違いを並べると、次のようになります。</p>
+<div class="scroll"><table><thead><tr><th></th><th>スピーカーなし版(標準)</th><th>スピーカーあり版(オプション)</th></tr></thead><tbody>
+<tr><th>鳴き声</th><td>なし</td><td>あり(自作の 4 声)</td></tr><tr><th>印刷する部品</th><td>47 個</td><td>47 個。そのうち 6 個が専用の部品</td></tr><tr><th>買い足す物</th><td>なし</td><td>USB スピーカー(ADA-3369)</td></tr><tr><th>高さ</th><td>426 mm</td><td>429 mm</td></tr><tr><th>質量(見積り)</th><td>約 1.45 kg</td><td>約 1.53 kg</td></tr><tr><th>ROS 2 の起動</th><td>そのまま</td><td><code>speaker:=true</code> を付ける</td></tr></tbody></table></div>
 <p>Bambu Studio 用のデータ: <a href="../hardware/3mf/5_speaker_black.3mf" download>黒</a>(約 4.9 時間)、<a href="../hardware/3mf/6_speaker_gold.3mf" download>金</a>(約 1 時間)。サポートは要りません。</p>
 <h2 id="fit">付け方</h2>
 <figure class="fig"><img src="images/guide/speaker_clip.svg" width="800" height="434" alt="七宝の板の裏の左右の腕が外へ開き、スピーカーの丸い角の後ろをつかむ"></figure>
