@@ -1,0 +1,6 @@
+koe:
+  ros__parameters:
+    device: "default"       # 音を出す先。aplay -L で出てくる名前を書く (例 "plughw:CARD=UACDemoV10,DEV=0")
+    volume: 0.5             # 0-1。スピーカーが小さいので, 大きくしすぎない
+    sound_dir: ""           # 自分の wav を使うときのフォルダ。空なら付属の声
+    greet_on_start: false   # true: 起動したときにあいさつする

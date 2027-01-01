@@ -6,7 +6,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>himori_description</exec_depend><exec_depend>turtlebot3_bringup</exec_depend><exec_depend>turtlebot3_node</exec_depend>
   <exec_depend>coin_d4_driver</exec_depend><exec_depend>camera_ros</exec_depend><exec_depend>rcl_interfaces</exec_depend><exec_depend>rclpy</exec_depend>
-  <exec_depend>std_msgs</exec_depend><exec_depend>sensor_msgs</exec_depend><exec_depend>python3-spidev</exec_depend>
+  <exec_depend>std_msgs</exec_depend><exec_depend>sensor_msgs</exec_depend><exec_depend>python3-spidev</exec_depend><exec_depend>alsa-utils</exec_depend>
   <!-- PC 側だけで使うもの (Nav2, Gazebo) は README の apt 行で入れる。ラズパイには不要 -->
   <export><build_type>ament_cmake</build_type></export>
 </package>

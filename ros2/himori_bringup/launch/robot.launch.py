@@ -1,5 +1,5 @@
 """実機 (Raspberry Pi) で動かす起動ファイル。
-  ros2 launch himori_bringup robot.launch.py [use_camera:=false] [use_lidar:=false] [use_opencr:=false] [use_light:=false] [light_mode:=candle]
+  ros2 launch himori_bringup robot.launch.py [use_camera:=false] [use_lidar:=false] [use_opencr:=false] [use_light:=false] [light_mode:=candle] [speaker:=true]
 turtlebot3_bringup/robot.launch.py (Burger, LDS-03) と同じ中身で、URDF だけ提灯ロボ、さらにカメラと加速度制限を足したもの。"""
 import os
 from ament_index_python.packages import get_package_share_directory as share
@@ -21,9 +21,10 @@ def generate_launch_description():
         DeclareLaunchArgument('use_opencr', default_value='true'),
         DeclareLaunchArgument('use_light', default_value='true', description='提灯の灯り (LED)'),
         DeclareLaunchArgument('light_mode', default_value='candle', description='off / steady / candle / call'),
+        DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカー版。形を切り替え, 鳴き声を使えるようにする'),
         DeclareLaunchArgument('accel', default_value='0.6', description='車輪の加速度制限 m/s^2'),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
-             parameters=[{'robot_description': ParameterValue(Command(['xacro ', xacro]), value_type=str)}]),
+             parameters=[{'robot_description': ParameterValue(Command(['xacro ', xacro, ' speaker:=', Conf('speaker')]), value_type=str)}]),
         Node(package='turtlebot3_node', executable='turtlebot3_ros', output='screen', arguments=['-i', Conf('usb_port')],
              parameters=[os.path.join(share('turtlebot3_bringup'), 'param', 'burger.yaml'), {'namespace': ''}],
              condition=IfCondition(Conf('use_opencr'))),
@@ -31,6 +32,8 @@ def generate_launch_description():
              parameters=[{'accel': ParameterValue(Conf('accel'), value_type=float)}], condition=IfCondition(Conf('use_opencr'))),
         Node(package='himori_bringup', executable='akari.py', output='screen',
              parameters=[os.path.join(share('himori_bringup'), 'config', 'akari.yaml'), {'mode': Conf('light_mode')}], condition=IfCondition(Conf('use_light'))),
+        Node(package='himori_bringup', executable='koe.py', output='screen',
+             parameters=[os.path.join(share('himori_bringup'), 'config', 'koe.yaml')], condition=IfCondition(Conf('speaker'))),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(os.path.join(share('coin_d4_driver'), 'launch', 'single_lidar_node.launch.py')),
                                  condition=IfCondition(Conf('use_lidar'))),
         Node(package='camera_ros', executable='camera_node', name='camera', output='screen',

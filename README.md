@@ -23,6 +23,7 @@
 | 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
 | スマホから動かす | [遠隔操作](https://atsu3.github.io/himori/docs/remote.html)。操作画面は [himori-saihai](https://github.com/ATSU3/himori-saihai)(Home Assistant と Tailscale を使う) |
+| 鳴き声を付ける | [スピーカー版](https://atsu3.github.io/himori/docs/speaker.html)。重箱の部品を 6 個替えて USB スピーカーを入れる。CAD で確かめた段階で、実物では未確認 |
 | この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
 
 ## 作る前に知っておくこと
@@ -65,16 +66,16 @@
 ## 構成
 ```
 hardware/            印刷する部品
-  stl/               STL。色と場所ごとに 5 つのフォルダ
+  stl/               STL。色と場所ごとに 7 つのフォルダ(5 と 6 はスピーカー版の差し替え)
   3mf/               Bambu Lab A1 mini 用のデータ
   parts.json         部品の名前、個数、大きさ
   BOM.md / BOM.csv   市販の部品と購入先(元のデータは bom.json)
 ros2/                ROS 2 Jazzy のパッケージ
   himori_description URDF / xacro とメッシュ
-  himori_bringup     実機、Gazebo、Nav2 の起動と、灯りの制御
+  himori_bringup     実機、Gazebo、Nav2 の起動、灯りと鳴き声の制御、声の wav
   test/              シミュレーションの検査
 docs/                説明サイト (GitHub Pages)
-tools/               サイトとメッシュを作る道具
+tools/               サイト、メッシュ、URDF、鳴き声を作る道具
 ```
 部品の表と説明サイトは `python3 tools/build_docs.py` で作り直せます。直すのは `docs/_pages/`、`hardware/parts.json`、`hardware/bom.json` です。
 

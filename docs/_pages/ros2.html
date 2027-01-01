@@ -14,9 +14,16 @@ ros2 launch himori_bringup gazebo.launch.py</code></pre><p>4 m 四方の座敷�
 <pre><code>sudo apt install ros-jazzy-turtlebot3-bringup ros-jazzy-turtlebot3-node ros-jazzy-coin-d4-driver ros-jazzy-camera-ros ros-jazzy-xacro python3-spidev
 ros2 launch himori_bringup robot.launch.py</code></pre>
 <ul><li>カメラと灯りを使うには、<code>/boot/firmware/config.txt</code> に <code>camera_auto_detect=0</code>、<code>dtoverlay=imx219</code>、<code>dtparam=spi=on</code> を入れて再起動します。</li><li>LDS-03 は <code>/dev/tb3_lidar</code> で開きます。TurtleBot3 の公式手順にある udev ルールが必要です。</li><li>つないでいない機器は、<code>use_camera:=false</code> や <code>use_light:=false</code> で切れます。</li></ul>
-<div class="scroll"><table><thead><tr><th>トピック</th><th>中身</th></tr></thead><tbody><tr><td>/cmd_vel</td><td>動きの指示(TwistStamped)</td></tr><tr><td>/scan</td><td>LiDAR</td></tr><tr><td>/odom、/imu、/joint_states</td><td>車輪と姿勢</td></tr><tr><td>/camera/image_raw</td><td>カメラ</td></tr><tr><td>/akari/mode、/akari/color</td><td>灯りの指示</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>トピック</th><th>中身</th></tr></thead><tbody><tr><td>/cmd_vel</td><td>動きの指示(TwistStamped)</td></tr><tr><td>/scan</td><td>LiDAR</td></tr><tr><td>/odom、/imu、/joint_states</td><td>車輪と姿勢</td></tr><tr><td>/camera/image_raw</td><td>カメラ</td></tr><tr><td>/akari/mode、/akari/color</td><td>灯りの指示</td></tr><tr><td>/koe/play、/koe/state</td><td>鳴き声の指示と、いま鳴っている声(スピーカー版)</td></tr></tbody></table></div>
 <h2>灯り</h2><p>起動すると、ろうそくのように揺らいで点きます。電池が 11.0 V を下回ると、赤くゆっくり点滅します。</p><pre><code>ros2 topic pub --once /akari/mode std_msgs/msg/String "{data: call}"</code></pre>
 <p>モードは <code>off</code>(消す)、<code>steady</code>(一定)、<code>candle</code>(ろうそく)、<code>call</code>(呼ばれた返事)の 4 つです。</p>
+<h2 id="voice">鳴き声(スピーカー版)</h2><p><a href="speaker.html">スピーカー版</a>は <code>speaker:=true</code> で起動します。モデルの形が切り替わり、鳴き声が使えるようになります。</p><pre><code>sudo apt install alsa-utils
+ros2 launch himori_bringup robot.launch.py speaker:=true
+ros2 topic pub --once /koe/play std_msgs/msg/String "{data: greet}"</code></pre>
+<p>声は <code>greet</code>(あいさつ)、<code>happy</code>(よろこぶ)、<code>trouble</code>(こまった)、<code>ask</code>(たずねる)の 4 つです。鳴っている間に来た指示は捨てます。</p>
+<p>音が別の所から出るときは、<code>aplay -L</code> で USB スピーカーの名前を調べ、<code>config/koe.yaml</code> の <code>device</code> に書きます。音量は同じファイルの <code>volume</code> です。本物のスピーカーでは、まだ鳴らしていません。</p>
+<p>Gazebo や RViz でも、<code>speaker:=true</code> を付けるとスピーカー版の形になります。</p>
 <h2 id="remote">遠くから見る・動かす</h2><p>スマホや PC の画面から動かすには、Home Assistant と Tailscale を使います。「<a href="remote.html">遠隔操作</a>」のページへ進んでください。</p>
 <h2>検査</h2><pre><code>bash src/himori/ros2/test/sim_test.sh    # 走行、停止、旋回、センサ
-bash src/himori/ros2/test/nav_test.sh    # 地図作りと自律移動</code></pre>
+bash src/himori/ros2/test/nav_test.sh    # 地図作りと自律移動
+python3 src/himori/ros2/test/koe_check.py    # 鳴き声。音は出さずに確かめる</code></pre>

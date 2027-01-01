@@ -60,3 +60,22 @@
 |---|---|---|---|---|---|
 | <img src="../docs/images/parts/15_yukitsuri_cone.png" width="110" alt="雪吊り"> | **雪吊り**<br>兼六園の雪吊りをかたどった頭 | Yukitsuri cone | 1 | 86 × 86 × 22 | [15_yukitsuri_cone.stl](stl/4_lantern_head_gold/15_yukitsuri_cone.stl) |
 | <img src="../docs/images/parts/19_petal_x5.png" width="110" alt="梅鉢の花弁"> | **梅鉢の花弁**<br>裏の柱で、目の輪にパチッと留まる | Umebachi petal (snap-in) | 5 | 19 × 19 × 8 | [19_petal_x5.stl](stl/4_lantern_head_gold/19_petal_x5.stl) |
+
+## スピーカー版(黒) / Speaker version, black
+
+USB スピーカーを入れるときだけ、標準の部品と差し替えます。[差し替え方](https://atsu3.github.io/himori/docs/speaker.html)
+
+| 絵 | 部品 | Part | 個数 | 大きさ (mm) | STL |
+|---|---|---|---|---|---|
+| <img src="../docs/images/parts/31_speaker_tier.png" width="110" alt="共通段(高)"> | **共通段(高)**<br>標準より 3 mm 高い段。二の段の 1 個と差し替える | Tall tier (replaces one common tier) | 1 | 138 × 138 × 52 | [31_speaker_tier.stl](stl/5_speaker_black/31_speaker_tier.stl) |
+| <img src="../docs/images/parts/33_speaker_panel_kikko_x2.png" width="110" alt="絵柄の板 亀甲(高)"> | **絵柄の板 亀甲(高)**<br>二の段の左右 | Tall panel, kikko hexagons | 2 | 39 × 104 × 2 | [33_speaker_panel_kikko_x2.stl](stl/5_speaker_black/33_speaker_panel_kikko_x2.stl) |
+| <img src="../docs/images/parts/34_speaker_panel_kimusuko.png" width="110" alt="絵柄の板 木虫籠(高)"> | **絵柄の板 木虫籠(高)**<br>二の段の後ろ。標準の木虫籠は 2 枚に減らす | Tall panel, kimusuko lattice | 1 | 39 × 104 × 2 | [34_speaker_panel_kimusuko.stl](stl/5_speaker_black/34_speaker_panel_kimusuko.stl) |
+| <img src="../docs/images/parts/35_speaker_raspberry_pi_tray.png" width="110" alt="ラズパイ台(後ろ寄せ)"> | **ラズパイ台(後ろ寄せ)**<br>ラズパイを後ろへ寄せて、前にスピーカーの場所を空ける | Raspberry Pi tray, shifted back | 1 | 105 × 108 × 14 | [35_speaker_raspberry_pi_tray.stl](stl/5_speaker_black/35_speaker_raspberry_pi_tray.stl) |
+
+## スピーカー版(金) / Speaker version, gold
+
+USB スピーカーを入れるときだけ、標準の部品と差し替えます。[差し替え方](https://atsu3.github.io/himori/docs/speaker.html)
+
+| 絵 | 部品 | Part | 個数 | 大きさ (mm) | STL |
+|---|---|---|---|---|---|
+| <img src="../docs/images/parts/32_speaker_panel_shippo.png" width="110" alt="絵柄の板 七宝(スピーカー受け)"> | **絵柄の板 七宝(スピーカー受け)**<br>二の段の前。裏の腕でスピーカーをつかむ | Panel, shippo circles, with speaker clip | 1 | 41 × 104 × 32 | [32_speaker_panel_shippo.stl](stl/6_speaker_gold/32_speaker_panel_shippo.stl) |

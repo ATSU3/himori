@@ -2,8 +2,11 @@
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
   <!-- 寸法・質量・色と、共通のマクロ -->
   <xacro:property name="M" value="package://himori_description/meshes"/>
+  <!-- speaker:=true (スピーカー版) では、上の段が 3 mm 高くなり、その上の物が全部 3 mm 上がる -->
+  <xacro:if value="$(arg speaker)"><xacro:property name="up" value="0.003"/><xacro:property name="variant" value="_speaker"/></xacro:if>
+  <xacro:unless value="$(arg speaker)"><xacro:property name="up" value="0.0"/><xacro:property name="variant" value=""/></xacro:unless>
   <!-- 実機で合わせる値 -->
-  <xacro:property name="scan_z" value="0.4089"/>   <!-- LDS-03 の走査面 (COIN-D4A 外形図: 底から 26.9 mm) -->
+  <xacro:property name="scan_z" value="${0.4089+up}"/>   <!-- LDS-03 の走査面 (COIN-D4A 外形図: 底から 26.9 mm) -->
   <xacro:property name="scan_yaw" value="0.0"/>    <!-- 前の壁が /scan の 0 rad に出ないときに直す -->
   <xacro:property name="cam_x" value="0.0635"/>
 
@@ -11,8 +14,9 @@
   <xacro:property name="base_z" value="0.010"/>
   <xacro:property name="body_x" value="-0.032"/>       <!-- 車軸から重箱と提灯の中心まで -->
   <xacro:property name="body_w" value="0.139"/>        <!-- 重箱の幅と奥行き -->
-  <xacro:property name="body_h" value="0.137"/>        <!-- 重箱の高さ -->
-  <xacro:property name="lantern_z" value="0.2486"/>    <!-- 提灯の一番太い所 = 目の高さ -->
+  <xacro:property name="body_h" value="${0.137+up}"/>        <!-- 重箱の高さ -->
+  <xacro:property name="lantern_mesh_z" value="0.2486"/>   <!-- メッシュの中での提灯の高さ。標準版の値のまま変えない -->
+  <xacro:property name="lantern_z" value="${lantern_mesh_z+up}"/>    <!-- 提灯の一番太い所 = 目の高さ -->
   <xacro:property name="lantern_r" value="0.0925"/>
   <xacro:property name="cam_z" value="${lantern_z}"/>
   <xacro:property name="wheel_r" value="0.033"/>
@@ -20,8 +24,9 @@
   <xacro:property name="wheel_sep" value="0.160"/>     <!-- 左右の車輪の間隔 -->
 
   <!-- 質量と重心は CAD からの見積り (実物では未計測) -->
-  <xacro:property name="BASE_M" value="1.0863"/><xacro:property name="BASE_X" value="-0.0324"/><xacro:property name="BASE_Z" value="0.0637"/>
-  <xacro:property name="HEAD_M" value="0.2511"/><xacro:property name="HEAD_X" value="-0.0209"/><xacro:property name="HEAD_Z" value="0.2808"/>
+  <xacro:unless value="$(arg speaker)"><xacro:property name="BASE_M" value="1.0863"/><xacro:property name="BASE_X" value="-0.0324"/><xacro:property name="BASE_Z" value="0.0637"/></xacro:unless>
+  <xacro:if value="$(arg speaker)"><xacro:property name="BASE_M" value="1.1707"/><xacro:property name="BASE_X" value="-0.0304"/><xacro:property name="BASE_Z" value="0.0680"/></xacro:if>
+  <xacro:property name="HEAD_M" value="0.2511"/><xacro:property name="HEAD_X" value="-0.0209"/><xacro:property name="HEAD_Z" value="${0.2808+up}"/>
 
   <material name="urushi"><color rgba="0.07 0.07 0.08 1"/></material><material name="gold"><color rgba="0.85 0.64 0.22 1"/></material>
   <material name="akari"><color rgba="1 0.8 0.5 1"/></material><material name="washi"><color rgba="0.97 0.94 0.86 1"/></material>

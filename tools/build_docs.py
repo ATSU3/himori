@@ -5,9 +5,10 @@ import csv, html, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
 REPO = 'https://github.com/ATSU3/himori'
-PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', ''), ('fusuma', '襖を開ける装置', '')]
-UNDER = {'fusuma': 'orchestration'}      # 上の一覧には出さず、親のページから進む
+PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('speaker', 'スピーカー版', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', ''), ('fusuma', '襖を開ける装置', '')]
+UNDER = {'fusuma': 'orchestration', 'speaker': 'parts'}      # 上の一覧には出さず、親のページから進む
 parts = json.loads((R/'hardware/parts.json').read_text())
+COUNT = sum(p['qty'] for g in parts[1:] if not g.get('option') for p in g['parts'])      # 標準版の個数 (試しは除く)
 bom = json.loads((R/'hardware/bom.json').read_text())
 e = html.escape
 
@@ -15,7 +16,7 @@ e = html.escape
 def cards():
     o = []
     for g in parts:
-        o.append(f'<h2 id="{g["dir"]}">{e(g["ja"])}</h2>\n<div class="parts">')
+        o.append(f'<h2 id="{g["dir"]}">{e(g["ja"])}</h2>' + ('<p>USB スピーカーを入れるときだけ、標準の部品と差し替えます。<a href="speaker.html">差し替え方</a></p>' if g.get('option') else '') + '\n<div class="parts">')
         for p in g['parts']:
             f = f'../hardware/stl/{g["dir"]}/{p["id"]}.stl'; s = ' × '.join(map(str, p['size']))
             o.append(f'<article class="part"><img loading="lazy" src="images/parts/{p["id"]}.png" alt="" width="320" height="260"><h3>{e(p["ja"])}</h3><p>{e(p["note"])}</p>'
@@ -32,7 +33,7 @@ def bom_html():
             ln = '<br>'.join(f'<a href="{e(l["url"])}">{e(l["label"])}</a>' for l in p['links']) or '—'
             o.append(f'<tr><td><strong>{e(p["name"])}</strong></td><td>{e(p["qty"])}</td><td>{e(p["note"])}</td><td>{ln}</td></tr>')
         o.append('</tbody></table></div>')
-    o.append('<h2 id="printed">印刷する部品</h2><p>合計 47 個と、最初に刷る試し 1 個です。すべて <a href="parts.html">部品のページ</a>から保存できます。</p><div class="scroll"><table class="bom"><thead><tr><th>部品</th><th>数</th><th>色</th><th>データ</th></tr></thead><tbody>')
+    o.append('<h2 id="printed">印刷する部品</h2><p>標準版は合計 ' + str(COUNT) + ' 個と、最初に刷る試し 1 個です。スピーカー版は、このうち 6 個をスピーカー版の部品に替えます(<a href="speaker.html">差し替え表</a>)。すべて <a href="parts.html">部品のページ</a>から保存できます。</p><div class="scroll"><table class="bom"><thead><tr><th>部品</th><th>数</th><th>色</th><th>データ</th></tr></thead><tbody>')
     for g in parts:
         for p in g['parts']:
             o.append(f'<tr><td>{e(p["ja"])}</td><td>{p["qty"]}</td><td>{g["color"]}</td><td><a href="../hardware/stl/{g["dir"]}/{p["id"]}.stl" download>{p["id"]}.stl</a></td></tr>')
@@ -83,7 +84,7 @@ for name, title, cls in PAGES:
 t = ['# 印刷する部品 / Printable parts', '', '<!-- tools/build_docs.py が parts.json から作る -->', '単位は mm。印刷する向きに置いてあります。印刷の順番と設定は [印刷のページ](https://atsu3.github.io/himori/docs/print.html) を見てください。', '',
      '*Units are millimetres. Parts are already in print orientation.*']
 for g in parts:
-    t += [f'\n## {g["ja"]} / {g["en"]}\n', '| 絵 | 部品 | Part | 個数 | 大きさ (mm) | STL |', '|---|---|---|---|---|---|']
+    t += [f'\n## {g["ja"]} / {g["en"]}\n'] + (['USB スピーカーを入れるときだけ、標準の部品と差し替えます。[差し替え方](https://atsu3.github.io/himori/docs/speaker.html)\n'] if g.get('option') else []) + [ '| 絵 | 部品 | Part | 個数 | 大きさ (mm) | STL |', '|---|---|---|---|---|---|']
     t += [f'| <img src="../docs/images/parts/{p["id"]}.png" width="110" alt="{p["ja"]}"> | **{p["ja"]}**<br>{p["note"]} | {p["en"]} | {p["qty"]} | {" × ".join(map(str, p["size"]))} | [{p["id"]}.stl](stl/{g["dir"]}/{p["id"]}.stl) |' for p in g['parts']]
 (R/'hardware/README.md').write_text('\n'.join(t)+'\n')
 b = ['# 部品表(BOM)', '', '<!-- tools/build_docs.py が bom.json から作る -->', '灯守 HIMORI を 1 台作るのに必要な市販の部品です。頭脳には **Raspberry Pi 4** を使っています。価格は 2026-12-31 に見た税込の値段です。買う前に、型番、長さ、在庫を商品ページで確かめてください。印刷する部品は [部品の一覧](README.md) にあります。']

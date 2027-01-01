@@ -1,4 +1,4 @@
-"""Gazebo (Harmonic) で試す。 ros2 launch himori_bringup gazebo.launch.py [headless:=true]"""
+"""Gazebo (Harmonic) で試す。 ros2 launch himori_bringup gazebo.launch.py [headless:=true] [speaker:=true]"""
 import os
 from ament_index_python.packages import get_package_share_directory as share
 from launch import LaunchDescription
@@ -14,14 +14,14 @@ def generate_launch_description():
     xacro = os.path.join(d, 'urdf', 'himori.urdf.xacro'); world = os.path.join(b, 'worlds', 'zashiki.sdf')
     sim = {'use_sim_time': True}
     return LaunchDescription([
-        DeclareLaunchArgument('headless', default_value='false'),
+        DeclareLaunchArgument('headless', default_value='false'), DeclareLaunchArgument('speaker', default_value='false', description='true: スピーカー版の形'),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(d)),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(share('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),
             launch_arguments={'gz_args': PythonExpression(["'-r -v2 ' + ('-s --headless-rendering ' if '", Conf('headless'), "' == 'true' else '') + '", world, "'"]),
                               'on_exit_shutdown': 'true'}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
-             parameters=[sim, {'robot_description': ParameterValue(Command(['xacro ', xacro, ' sim:=true']), value_type=str)}]),
+             parameters=[sim, {'robot_description': ParameterValue(Command(['xacro ', xacro, ' sim:=true speaker:=', Conf('speaker')]), value_type=str)}]),
         Node(package='ros_gz_sim', executable='create', arguments=['-name', 'himori', '-topic', 'robot_description', '-z', '0.002'], output='screen'),
         Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen', parameters=[sim], arguments=[
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock', '/cmd_vel@geometry_msgs/msg/TwistStamped]gz.msgs.Twist',
