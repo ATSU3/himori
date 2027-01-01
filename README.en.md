@@ -2,10 +2,12 @@
 
 <p align="center"><img src="docs/images/front.jpg" width="48%" alt="Render of HIMORI"> <img src="docs/images/lit.jpg" width="48%" alt="Render of HIMORI with its lantern lit"></p>
 
+<p align="center"><a href="https://atsu3.github.io/himori/docs/video/gattai.mp4"><img src="docs/video/gattai.webp" width="100%" alt="CG video of the parts flying together into HIMORI in a tatami room with gold dust"></a><br>The parts come together and the lantern lights up (CG). <a href="https://atsu3.github.io/himori/docs/video/gattai.mp4">Watch with sound (20 s)</a></p>
+
 A paper-lantern mobile robot with motifs from Kanazawa, Japan. It puts the motors, boards, LiDAR and battery of a TurtleBot3 Burger inside a 3D-printed stack of *jubako* boxes. [日本語](README.md)
 
 > [!WARNING]
-> **Work in progress.** Only some parts have been test-printed, and no complete robot has been assembled yet. The pictures above are renders.
+> **Work in progress.** Only some parts have been test-printed, and no complete robot has been assembled yet. The pictures and video above are renders.
 
 ## Print it
 1. **Print [`00_fit_test.stl`](hardware/stl/0_fit_test/00_fit_test.stl) first.** Push the peg into the three holes, marked with one dot (tight), two (medium) and three (loose).

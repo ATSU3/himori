@@ -2,12 +2,14 @@
 
 <p align="center"><img src="docs/images/front.jpg" width="48%" alt="灯守 HIMORI の完成イメージ"> <img src="docs/images/lit.jpg" width="48%" alt="灯りをつけた完成イメージ"></p>
 
+<p align="center"><a href="https://atsu3.github.io/himori/docs/video/gattai.mp4"><img src="docs/video/gattai.webp" width="100%" alt="金粉の舞う畳の部屋で、部品が集まって灯守 HIMORI に合体する CG 動画"></a><br>部品が合体して、灯りがともるまで(CG)。<a href="https://atsu3.github.io/himori/docs/video/gattai.mp4">音つきの動画を見る(20 秒)</a></p>
+
 金沢の意匠をまとった、提灯の移動ロボットです。TurtleBot3 Burger のモーター、基板、LiDAR、電池を、3D プリントの重箱と紙の提灯で包みます。
 
 **[説明サイトを見る](https://atsu3.github.io/himori/)** ・ [English](README.en.md)
 
 > [!WARNING]
-> **試作中です。** 部品を順番に印刷して確かめている途中で、全体を組み立てた実機はまだありません。上の絵は完成イメージ(CG)です。
+> **試作中です。** 部品を順番に印刷して確かめている途中で、全体を組み立てた実機はまだありません。上の絵と動画は完成イメージ(CG)です。
 
 - 大きさ 193 × 185 × 426 mm、質量は約 1.45 kg の見込み
 - 印刷した部品どうしは、ねじなしで「パチッ」とはまる
