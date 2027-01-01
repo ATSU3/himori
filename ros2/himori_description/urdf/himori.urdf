@@ -221,6 +221,11 @@
     <origin xyz="0.0635 0 0.2486"/>
   </joint>
   <link name="camera_link">
+    <!-- its real mass is included in chochin_link; without this, Isaac Sim assumes 1 kg and the robot tips forward -->
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="-0.006 0 0"/>
       <geometry>
