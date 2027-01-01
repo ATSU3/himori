@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/makie/header.jpg" width="100%" alt="蒔絵風の絵。黒漆に金の雲と流水、灯りのともった提灯ロボット灯守"></p>
+
 # 灯守 HIMORI
 
 <p align="center"><img src="docs/images/front.jpg" width="48%" alt="灯守 HIMORI の完成イメージ"> <img src="docs/images/lit.jpg" width="48%" alt="灯りをつけた完成イメージ"></p>
@@ -15,6 +17,8 @@
 - 印刷した部品どうしは、ねじなしで「パチッ」とはまる
 - 黒と金の 2 色。全部の部品が 180 mm 角の造形範囲に入る
 
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
+
 ## 2 つの版
 | | スピーカーなし版(標準) | スピーカーあり版(オプション) |
 |---|---|---|
@@ -25,6 +29,8 @@
 | ROS 2 の起動 | そのまま | `speaker:=true` を付ける |
 
 迷ったら標準のスピーカーなし版を作ってください。[スピーカーあり版](https://atsu3.github.io/himori/docs/speaker.html)は CAD で確かめた段階で、印刷と本物のスピーカーでの確認はまだです。
+
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
 
 ## はじめかた
 | したいこと | 見る場所 |
@@ -39,6 +45,8 @@
 | 鳴き声を付ける(オプション) | [スピーカーあり版の差し替え表](https://atsu3.github.io/himori/docs/speaker.html#swap) |
 | この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
 | 強化学習の実験を見る | [rl/](rl/README.md)。柱をよける動きと、畳の縁・敷居を越える動き(シミュレーションのみ) |
+
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
 
 ## 作る前に知っておくこと
 詳しい手順は [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) にあります。**つなぐ前に電池を外してください。** 長さは図面からの見積りで、灯りの配線は実物では未確認です。
@@ -77,6 +85,8 @@
 | 最初は車輪を浮かせて試す | 重心が高め。急停止と坂を避ける |
 | 重い処理をするならラズパイを冷やす | 重箱の中は熱がこもりやすい |
 
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
+
 ## 構成
 ```
 hardware/            印刷する部品
@@ -94,6 +104,8 @@ tools/               サイト、メッシュ、URDF、鳴き声を作る道具
 ```
 部品の表と説明サイトは `python3 tools/build_docs.py` で作り直せます。直すのは `docs/_pages/`、`hardware/parts.json`、`hardware/bom.json` です。
 
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
+
 ## ライセンス
 Copyright © 2026 ATSU3
 
@@ -108,3 +120,5 @@ Copyright © 2026 ATSU3
 This source describes Open Hardware and is licensed under the CERN-OHL-S v2. You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt). This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions. Source location: https://github.com/ATSU3/himori
 
 TurtleBot3 は ROBOTIS の製品です。このプロジェクトは同社の公式のものではありません。Nav2 の設定は turtlebot3_navigation2(Apache-2.0)を元にしています。
+
+<p align="center"><img src="docs/images/makie/footer.jpg" width="100%" alt=""></p>
