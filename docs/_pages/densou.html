@@ -1,0 +1,42 @@
+<h1>電装のつながり</h1><p class="lead">電池、OpenCR、ラズパイ、モーター、LiDAR、カメラ、灯りが、どの線でどこにつながるかを図にしました。</p>
+<div class="note"><p><strong>つなぐ前に電池を外してください。</strong>ROBOTIS の公式資料と設計データから書きました。灯守として組んだ実機での確認は、まだです。</p></div>
+<h2 id="zentai">全体の構成</h2>
+<p>基板は 2 枚です。<strong>OpenCR は足</strong>の係で、電気を配り、モーターを回します。<strong>ラズパイは頭脳</strong>の係で、LiDAR とカメラで見て、行き先を考え、灯りをつけます。2 枚は「5V の線」と「USB の線」の 2 本でつながります。</p>
+<figure class="fig"><img src="images/guide/densou_zentai.svg" width="900" height="858" alt="電池から OpenCR へ 11.1V。OpenCR からモーター 2 個と、ラズパイへ 5V。ラズパイと OpenCR は USB でもつながる。ラズパイには LED テープがピン 3 本、カメラが平たい線、LiDAR が変換基板と USB でつながる"></figure>
+<h2 id="list">つなぎ方の一覧</h2>
+<div class="scroll"><table><thead><tr><th>どこから</th><th>どこへ</th><th>線と差し口</th><th>流れるもの</th></tr></thead><tbody>
+<tr><td>電池 LB-012</td><td>OpenCR の電池端子</td><td>赤い 2 極の端子</td><td>11.1V</td></tr>
+<tr><td>OpenCR の TTL</td><td>左のモーター(ID 1)</td><td>3 ピンの線</td><td>GND・VDD・Data</td></tr>
+<tr><td>OpenCR の TTL</td><td>右のモーター(ID 2)</td><td>3 ピンの線</td><td>GND・VDD・Data</td></tr>
+<tr><td>OpenCR の 5V 出口</td><td>ラズパイの 4 番・6 番ピン</td><td>TurtleBot3 付属の電源の線</td><td>5V・GND(OpenCR 側は最大 4A)</td></tr>
+<tr><td>OpenCR の micro-USB</td><td>ラズパイの USB</td><td>USB の線(OpenCR 側は L 型)</td><td>動きの命令、車輪の回転、傾き、電池の電圧</td></tr>
+<tr><td>LiDAR LDS-03</td><td>USB2LDS 基板</td><td>LiDAR 付属の細い線。約 35 cm 必要</td><td>5V と距離の信号</td></tr>
+<tr><td>USB2LDS 基板</td><td>ラズパイの USB</td><td>USB の線</td><td>5V と距離のデータ</td></tr>
+<tr><td>カメラ IMX219</td><td>ラズパイの CAMERA 端子</td><td>15 本の平たい線、50 cm</td><td>電気と映像</td></tr>
+<tr><td>LED テープ</td><td>ラズパイの 2 番・9 番・19 番ピン</td><td>Grove → メスのジャンパー線</td><td>5V・GND・信号</td></tr>
+<tr><td>USB スピーカー(スピーカーあり版だけ)</td><td>ラズパイの USB</td><td>USB の線</td><td>5V と音</td></tr></tbody></table></div>
+<h2 id="opencr">OpenCR の差し口</h2>
+<figure class="fig"><img src="images/guide/densou_opencr.svg" width="900" height="640" alt="電源スイッチを左にして見た OpenCR。左の上から 2 番目が 5V の出口、左下が電池、下の左側がモーターの TTL、右が USB"></figure>
+<ul><li>5V の出口の上下には、3.3V と 12V の出口が並んでいます。<strong>12V にラズパイをつなぐと壊れます。</strong>基板の印字を見てから挿してください。</li><li>モーターの口は 3 つとも同じ働きです。左右は差し口の場所ではなく、モーターに書き込まれた ID で決まります。</li></ul>
+<h2 id="pin">ラズパイのピンと USB</h2>
+<figure class="fig"><img src="images/guide/densou_raspi.svg" width="900" height="734" alt="ラズパイの 2 番・9 番・19 番に LED、4 番・6 番に OpenCR からの電源、USB に OpenCR と LiDAR、CAMERA にカメラ"></figure>
+<div class="scroll"><table><thead><tr><th>ピン</th><th>役目</th><th>つなぐもの</th></tr></thead><tbody>
+<tr><td>2 番</td><td>5V</td><td>LED テープの 5V</td></tr><tr><td>4 番</td><td>5V</td><td>OpenCR から来る 5V</td></tr><tr><td>6 番</td><td>GND</td><td>OpenCR から来る GND</td></tr><tr><td>9 番</td><td>GND</td><td>LED テープの GND</td></tr><tr><td>19 番</td><td>GPIO10(SPI の MOSI)</td><td>LED テープの信号(DIN)</td></tr></tbody></table></div>
+<div class="note"><p><strong>4 番と 6 番は、付属の線で確かめてください。</strong>TurtleBot3 でこの 2 本を使うという利用者の報告をもとにしていて、公式の資料では番号を確認できていません。</p></div>
+<ul><li>SPI を有効にすると、21・23・24・26 番も SPI が使います。ほかの部品をつながないでください。</li><li>OpenCR から 5V を受けている間は、ラズパイの USB-C に別の電源を挿さないでください。</li></ul>
+<h2 id="usb">USB と LiDAR</h2>
+<figure class="fig"><img src="images/guide/densou_lidar.svg" width="900" height="374" alt="LiDAR から USB2LDS 基板、ラズパイの USB を通って、ROS 2 の /scan になる"></figure>
+<p>ラズパイの USB は 4 口あり、どこに挿しても動きます。プログラムは、口の場所ではなく名前で見分けます。</p>
+<div class="scroll"><table><thead><tr><th>機器</th><th>ラズパイでの名前</th><th>ROS 2 で流れるもの</th></tr></thead><tbody>
+<tr><td>OpenCR</td><td><code>/dev/ttyACM0</code></td><td><code>/cmd_vel</code> を受け、<code>/odom</code>、<code>/imu</code>、<code>/joint_states</code>、<code>/battery_state</code> を出す</td></tr>
+<tr><td>LiDAR</td><td><code>/dev/tb3_lidar</code></td><td><code>/scan</code> を出す</td></tr></tbody></table></div>
+<p><code>/dev/tb3_lidar</code> は、TurtleBot3 の udev ルールを入れると付く名前です。入れ方は次のとおりです。</p>
+<pre><code>sudo cp $(ros2 pkg prefix turtlebot3_bringup)/share/turtlebot3_bringup/script/99-turtlebot3-cdc.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+ls -l /dev/ttyACM0 /dev/tb3_lidar    # 2 つとも出ればつながっている</code></pre>
+<h2 id="order">つなぐ順番</h2>
+<ol class="steps"><li>電池を外し、OpenCR のスイッチを切る。</li><li>モーター 2 本を OpenCR の TTL に挿す。</li><li>OpenCR の 5V からラズパイへ電源の線をつなぐ。+ と − を 2 回見る。</li><li>OpenCR と LiDAR の USB を、ラズパイに挿す。</li><li>カメラの平たい線を CAMERA に挿す。</li><li>LED の 3 本を、GND、信号、5V の順に挿す。</li><li>車輪を浮かせ、電池をつないでからスイッチを入れる。</li></ol>
+<p>LED の巻き方、カメラの線、LiDAR の基板の置き場所は「<a href="wiring.html">配線と注意点</a>」にあります。</p>
+<h2 id="src">もとにした資料</h2>
+<ul><li><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0 の公式資料</a>(端子の並びと電圧)</li><li><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/">LDS-03 の公式資料</a>(電圧と電流)</li><li><a href="https://github.com/ROBOTIS-GIT/OpenCR">OpenCR</a>、<a href="https://github.com/ROBOTIS-GIT/turtlebot3">turtlebot3</a>、<a href="https://github.com/ROBOTIS-GIT/coin_d4_driver">coin_d4_driver</a> の公開プログラム(モーターの ID と USB の名前)</li><li><a href="https://forums.developer.nvidia.com/t/opencr-nvidia-jetson-nano-developer-kit-b01/119562">4 番・6 番ピンについての利用者の投稿</a></li></ul>

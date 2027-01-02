@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>組み立て | 灯守 HIMORI</title>
 <meta name="description" content="金沢の意匠をまとった提灯の移動ロボット「灯守 HIMORI」の部品と作り方">
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html" aria-current=page>組み立て</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html">遠隔操作</a><a href="orchestration.html">協調と襖(構想)</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
+<header class="top"><div><a class="brand" href="index.html">灯守 HIMORI</a><a href="parts.html">部品</a><a href="bom.html">BOM</a><a href="print.html">印刷</a><a href="assembly.html" aria-current=page>組み立て</a><a href="densou.html">電装</a><a href="wiring.html">配線と注意点</a><a href="robot.html">ロボットモデル</a><a href="ros2.html">ROS 2</a><a href="remote.html">遠隔操作</a><a href="orchestration.html">協調と襖(構想)</a><a href="about.html">ライセンス</a><a href="https://github.com/ATSU3/himori">GitHub</a></div></header>
 <main>
 <h1>組み立て</h1><p class="lead">重箱を先に組み、その上で提灯を張ります。提灯は、順番を変えるとカメラの腕が口を通らなくなります。</p>
 <div class="note"><p>この手順は CAD の上で確かめたものです。実物を最後まで組み立てた確認は、まだできていません。</p></div>
@@ -24,7 +24,7 @@
 <li>上の口を傾け、「上の受け」の張り出しに片側ずつ掛ける。受けをカチカチ引き上げて紙を張る。</li>
 <li>上輪と雪吊りをはめる。LiDAR の線を支柱に通し、LiDAR 台をはめて LDS-03 をねじで留める。</li>
 <li>机の上で、花弁 5 枚を目の輪にパチッとはめる。穴の真ん中にレンズがあることを確かめ、目の輪を腕にはめる。<a href="wiring.html#flower">付け方の絵</a></li></ol>
-<h2>配線</h2><p>LED、カメラ、LiDAR のつなぎ方は、イラスト付きで「<a href="wiring.html">配線と注意点</a>」にまとめています。</p>
+<h2>配線</h2><p>どの基板のどこに何をつなぐかは「<a href="densou.html">電装のつながり</a>」の図を見てください。LED、カメラ、LiDAR のつなぎ方は、イラスト付きで「<a href="wiring.html">配線と注意点</a>」にまとめています。</p>
 <h2>使うときの注意</h2><ul><li><strong>低い物が見えません。</strong>LiDAR は高さ約 42 cm にあるので、座卓、座布団、敷居は映りません。</li><li><strong>重心が高めです。</strong>計算では高さ 119 mm にあり、急停止で前へ傾くおそれがあります。加速度を 0.6 m/s² までに抑え、底の四隅に転び止めを付けています。</li><li><strong>持ち運ぶときは一の重を下から持ちます。</strong>頭や提灯を持って振り回さないでください。</li></ul>
 </main>
 <footer><div>© 2026 ATSU3。ハードウェアは CERN-OHL-S-2.0、ソフトウェアは Apache-2.0。TurtleBot3 は ROBOTIS の製品で、このプロジェクトは同社の公式のものではありません。</div></footer>

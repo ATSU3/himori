@@ -52,6 +52,21 @@ The Home Assistant control panel lives in a separate repository, [himori-saihai]
 
 <p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
 
+## Electronics overview
+OpenCR distributes power and drives the motors. The Raspberry Pi 4 runs ROS 2. Full diagrams (labels in Japanese) are on the [electronics page](https://atsu3.github.io/himori/docs/densou.html).
+
+<p align="center"><img src="docs/images/guide/densou_zentai.svg" width="90%" alt="Battery to OpenCR, OpenCR to motors and Raspberry Pi, Raspberry Pi to LED strip, camera and LiDAR"></p>
+
+| Part | Connects to |
+|---|---|
+| Battery, 11.1 V | OpenCR battery connector |
+| Motors XL430 (ID 1 left, ID 2 right) | OpenCR TTL, 3 pins |
+| Raspberry Pi power | OpenCR 5 V output to pin 4 (5 V) and pin 6 (GND). Check these pins against the supplied cable; they come from a user report |
+| OpenCR data | USB, `/dev/ttyACM0` |
+| LiDAR LDS-03 | USB2LDS board to USB, `/dev/tb3_lidar` (needs the TurtleBot3 udev rule) |
+| Camera IMX219 | Raspberry Pi CAMERA connector, 15 pins |
+| LED strip | Pin 2 (5 V), pin 9 (GND), pin 19 (data, GPIO10) |
+
 ## Wiring notes
 Disconnect the battery first. Lengths are estimates from CAD, and the LED wiring has not been tested on hardware yet.
 

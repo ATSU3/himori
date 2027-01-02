@@ -39,12 +39,34 @@
 | 部品を選ぶ | [hardware/](hardware/README.md) に絵つきの一覧 |
 | 市販の部品をそろえる | [部品表(BOM)](hardware/BOM.md)に数と購入先。頭脳は Raspberry Pi 4 |
 | 組み立てる | [組み立てのページ](https://atsu3.github.io/himori/docs/assembly.html) |
+| 電装のつながりを見る | [電装のページ](https://atsu3.github.io/himori/docs/densou.html)に全体図、ピン番号、USB の図 |
 | 配線する | [配線と注意点のページ](https://atsu3.github.io/himori/docs/wiring.html) |
 | シミュレーションで走らせる | [ROS 2 のページ](https://atsu3.github.io/himori/docs/ros2.html) |
 | スマホから動かす | [遠隔操作](https://atsu3.github.io/himori/docs/remote.html)。操作画面は [himori-saihai](https://github.com/ATSU3/himori-saihai)(Home Assistant と Tailscale を使う) |
 | 鳴き声を付ける(オプション) | [スピーカーあり版の差し替え表](https://atsu3.github.io/himori/docs/speaker.html#swap) |
 | この先の構想 | [協調と襖](https://atsu3.github.io/himori/docs/orchestration.html)。Open-RMF で 2 台と自動の襖を動かす案と、シミュレーションの結果(本物は未製作) |
 | 強化学習の実験を見る | [rl/](rl/README.md)。柱をよける動きと、畳の縁・敷居を越える動き(シミュレーションのみ) |
+
+<p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
+
+## 電装のつながり
+OpenCR が電気を配ってモーターを回し、ラズパイが見て考えて灯りをつけます。2 枚の基板は、5V の線と USB の線でつながります。
+
+<p align="center"><img src="docs/images/guide/densou_zentai.svg" width="90%" alt="電池から OpenCR へ 11.1V、OpenCR からモーターとラズパイへ。ラズパイに LED、カメラ、LiDAR がつながる"></p>
+
+| つなぐもの | つなぐ場所 |
+|---|---|
+| 電池 11.1V | OpenCR の電池端子 |
+| 左右のモーター(ID 1、ID 2) | OpenCR の TTL(3 ピン) |
+| ラズパイの電源 | OpenCR の 5V 出口 → ラズパイの 4 番(5V)・6 番(GND)。番号は付属の線で確かめる |
+| OpenCR との通信 | USB。`/dev/ttyACM0` |
+| LiDAR | USB2LDS 基板 → ラズパイの USB。`/dev/tb3_lidar` |
+| カメラ | ラズパイの CAMERA 端子 |
+| LED テープ | ラズパイの 2 番(5V)・9 番(GND)・19 番(信号、GPIO10) |
+
+<p align="center"><img src="docs/images/guide/densou_raspi.svg" width="90%" alt="ラズパイのピンと USB に何をつなぐか"></p>
+
+OpenCR の差し口と、LiDAR の道の図は [電装のページ](https://atsu3.github.io/himori/docs/densou.html) にあります。
 
 <p align="center"><img src="docs/images/makie/divider.png" width="100%" alt=""></p>
 

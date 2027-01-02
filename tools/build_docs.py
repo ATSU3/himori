@@ -5,7 +5,7 @@ import csv, html, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
 REPO = 'https://github.com/ATSU3/himori'
-PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('speaker', 'スピーカーあり版', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', ''), ('fusuma', '襖を開ける装置', '')]
+PAGES = [('index', 'はじめに', ''), ('parts', '部品', 'wide'), ('bom', 'BOM', ''), ('print', '印刷', ''), ('assembly', '組み立て', ''), ('speaker', 'スピーカーあり版', ''), ('densou', '電装', ''), ('wiring', '配線と注意点', ''), ('robot', 'ロボットモデル', ''), ('ros2', 'ROS 2', ''), ('remote', '遠隔操作', ''), ('orchestration', '協調と襖(構想)', ''), ('about', 'ライセンス', ''), ('fusuma', '襖を開ける装置', '')]
 UNDER = {'fusuma': 'orchestration', 'speaker': 'parts'}      # 上の一覧には出さず、親のページから進む
 parts = json.loads((R/'hardware/parts.json').read_text())
 COUNT = sum(p['qty'] for g in parts[1:] if not g.get('option') for p in g['parts'])      # 標準版の個数 (試しは除く)
